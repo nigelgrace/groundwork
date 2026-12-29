@@ -1,0 +1,19 @@
+# Python working files
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Built bundles
+dist/
+*.zip
+
+# Local settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Operating system clutter
+Thumbs.db
+desktop.ini
+.DS_Store

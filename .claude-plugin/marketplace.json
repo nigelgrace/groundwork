@@ -1,0 +1,14 @@
+{
+  "name": "groundwork",
+  "description": "Groundwork: plan and audit code with one set of rules.",
+  "owner": {
+    "name": "Nige Grace"
+  },
+  "plugins": [
+    {
+      "name": "groundwork",
+      "source": "./plugin",
+      "description": "Plan new coding projects and audit existing ones, with one set of rules for security, clean code, plain language and design."
+    }
+  ]
+}

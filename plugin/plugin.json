@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "groundwork",
+  "version": "0.0.1",
+  "description": "Plan new coding projects and audit existing ones, with one set of rules for security, clean code, plain language and design.",
+  "author": {
+    "name": "Nige Grace"
+  },
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "code-audit",
+    "security",
+    "plain-language",
+    "design"
+  ]
+}
