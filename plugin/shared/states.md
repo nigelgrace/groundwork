@@ -69,4 +69,4 @@ Say "confirmed" only after `prove` prints CONFIRMED. For each bad state, give it
 
 ## For a new design
 
-Before any code exists, write the model with every `code` as `null` and no `at` or `when_at`. Run `gw states check <model.json> --design`. Change the design until no bad state is POSSIBLE.
+Before any code exists, write the model with every `code` as `null` and no `at` or `when_at`. In a plan, save it in the project's `.groundwork/states/` folder. Run `gw states check <model.json> --design`. Change the design until no bad state is POSSIBLE.

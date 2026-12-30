@@ -1,0 +1,138 @@
+# Which language suits each kind of project. The first option is the best choice.
+# "needs" lists the programs that must be installed. An empty list means none.
+# "gain" says whether the best choice is worth installing something new for.
+
+[page]
+about = "a simple web app or page, with no server"
+gain = "clear"
+
+[[page.options]]
+language = "HTML, CSS and JavaScript"
+needs = []
+why = "It opens in any browser, with nothing to install or build."
+
+[web-app]
+about = "a larger web app, with many screens or a lot of shared data"
+gain = "clear"
+
+[[web-app.options]]
+language = "TypeScript"
+needs = ["node"]
+why = "It finds mismatched data before the app runs, which matters more as an app grows."
+
+[[web-app.options]]
+language = "HTML, CSS and JavaScript"
+needs = []
+why = "It needs nothing installed."
+gives_up = "Checks that data has the right shape. More mistakes would show only when the app runs."
+
+[web-server]
+about = "a web app with its own server, sign-in or shared data"
+gain = "small"
+
+[[web-server.options]]
+language = "TypeScript"
+needs = ["node"]
+why = "The page and the server share one language and the same data types."
+
+[[web-server.options]]
+language = "Python for the server, with HTML, CSS and JavaScript"
+needs = ["python"]
+why = "It suits servers well, above all for data, documents or AI."
+gives_up = "One language for everything. The page and server describe the same data separately."
+
+[tool]
+about = "a command, or a tool for data, files or documents"
+gain = "clear"
+
+[[tool.options]]
+language = "Python"
+needs = ["python"]
+why = "It has strong built-in support for files, data and documents, and is easy to read."
+
+[[tool.options]]
+language = "JavaScript"
+needs = ["node"]
+why = "It handles files and data well."
+gives_up = "Much of the built-in support for data and documents. The tool would need more outside packages."
+
+[[tool.options]]
+language = "PowerShell"
+needs = ["powershell"]
+why = "It is included with Windows, and handles files well."
+gives_up = "An easy way to run it on Mac and Linux, and speed with large amounts of data."
+
+[windows-script]
+about = "a script that manages Windows or its files"
+gain = "clear"
+
+[[windows-script.options]]
+language = "PowerShell"
+needs = ["powershell"]
+why = "It is included with Windows and can reach its settings directly."
+
+[[windows-script.options]]
+language = "Python"
+needs = ["python"]
+why = "It handles files well."
+gives_up = "Direct access to Windows settings, and running with nothing installed."
+
+[skill]
+about = "a skill or plugin for an AI tool"
+gain = "clear"
+
+[[skill.options]]
+language = "Written instructions, with Python scripts"
+needs = ["python"]
+why = "Scripts give the same answer every time, and cost fewer tokens than instructions."
+
+[[skill.options]]
+language = "Written instructions only"
+needs = []
+why = "They need nothing installed."
+gives_up = "Checks that give the same answer every time."
+
+[desktop-windows]
+about = "an app with windows, for Windows only"
+gain = "clear"
+
+[[desktop-windows.options]]
+language = "C#"
+needs = ["dotnet"]
+why = "It gives a true Windows look, and good support for keyboards and screen readers."
+
+[[desktop-windows.options]]
+language = "Python with Tkinter"
+needs = ["python"]
+why = "It suits a small tool, and is included with most Python installs."
+gives_up = "A modern look and good screen reader support. It is also harder to share as one file."
+
+[desktop-mac]
+about = "an app with windows, for Mac only"
+gain = "clear"
+
+[[desktop-mac.options]]
+language = "Swift"
+needs = ["swift"]
+why = "It gives a true Mac look, and good support for keyboards and screen readers."
+
+[[desktop-mac.options]]
+language = "Python with Tkinter"
+needs = ["python"]
+why = "It suits a small tool."
+gives_up = "A modern look and good screen reader support. It is also harder to share."
+
+[desktop-any]
+about = "an app with windows, for Windows, Mac and Linux"
+gain = "clear"
+
+[[desktop-any.options]]
+language = "TypeScript with Electron"
+needs = ["node"]
+why = "One set of web pages runs on every system, with good screen reader support."
+
+[[desktop-any.options]]
+language = "Python with Tkinter"
+needs = ["python"]
+why = "It suits a small tool on every system."
+gives_up = "A modern look and good screen reader support."

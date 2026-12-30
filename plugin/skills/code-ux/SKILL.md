@@ -23,4 +23,4 @@ Style preferences are about looks and wording only. They never outrank a rule.
 ## In a plan
 
 1. Load the questions: `gw rules --stage plan --type web,server --topic design,style`
-2. Answer each one for this project, and add the decision to the plan. Take the look from the subject and its users. Ask the user to choose if there are two good directions.
+2. Answer each one for this project. Write the decisions in "Screens", with real colours, sizes and fonts. Take the look from the subject and its users. Ask the user to choose if there are two good directions.

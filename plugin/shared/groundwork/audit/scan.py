@@ -89,6 +89,17 @@ def check_file(name: str, ending: str, text: str) -> list[Lead]:
     return leads
 
 
+def find_leads(project: Path) -> list[Lead]:
+    """Return every lead in the code, without saving an audit or running other tools."""
+    leads: list[Lead] = []
+    for path in project_files(project):
+        ending = path.suffix.lower()
+        text = read_text(path) if ending in CODE_ENDINGS | STYLE_ENDINGS else None
+        if text is not None:
+            leads += check_file(path.relative_to(project).as_posix(), ending, text)
+    return leads
+
+
 def scan_project(project: Path) -> Scan:
     """Scan a project. Results go to a new temporary folder that only this user can open."""
     folder = Path(tempfile.mkdtemp(prefix="groundwork-audit-"))

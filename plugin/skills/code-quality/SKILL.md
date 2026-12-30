@@ -21,5 +21,5 @@ metadata:
 ## In a plan
 
 1. Load the questions: `gw rules --stage plan --type web,server --topic code,text,speed`
-2. Answer each one for this project, and add the decision to the plan. Ask the user only when the answer would change the plan.
-3. To check the design for bad states, run `gw states guide` and follow "For a new design".
+2. Answer each one for this project. Add a decision to the plan only where it guides the build. Ask the user only when the answer would change the plan.
+3. For each part with more than two states, or that waits for something, run `gw states guide` once and follow "For a new design". Save the model in `.groundwork/states/`.

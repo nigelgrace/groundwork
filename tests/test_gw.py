@@ -36,7 +36,6 @@ def test_setup_lists_only_tools_that_suit_the_project(tmp_path: Path) -> None:
     output = start_gw("setup", cwd=tmp_path).stdout
     assert "Languages found: Python" in output
     assert "ruff" in output
-    assert "ruff" in output
     assert "eslint" not in output
 
 

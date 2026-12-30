@@ -14,4 +14,6 @@
 - Split the two skills into stages. They now load `code-quality` and `code-ux` only when needed.
 - Removed the security rules and checks.
 - Added a check for flags that stay on after a failure, such as a button stuck on "Saving…".
+- Added full plans to `code-plan`: questions, a language recommendation, a plan you approve, and a build in small steps.
+- Added `gw languages` and `gw plan`. The plan check tries every path through the design to look for bad states.
 - Changed the set-up check to list only the tools that suit the project, in clearer words.

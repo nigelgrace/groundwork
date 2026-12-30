@@ -7,14 +7,15 @@ from pathlib import Path
 
 from groundwork.audit.commands import add_commands as add_audit_commands
 from groundwork.audit.commands import run_audit
+from groundwork.choices import CODE_NAMES, load_kinds, show_languages
 from groundwork.languages import find_languages
+from groundwork.plan.commands import add_plan_commands, run_plan
 from groundwork.rules import RULES_FOLDER, TOPICS, TYPES, choose, load_rules, topic_names
 from groundwork.states.commands import add_commands, run_states
 from groundwork.style import DEFAULT_SOURCE, Style, load_style
 from groundwork.tools import TOOLS, survey
 
 PLUGIN_FOLDER = Path(__file__).resolve().parents[2]
-LANGUAGE_NAMES = {"python": "Python", "javascript": "JavaScript", "typescript": "TypeScript"}
 
 
 def plugin_version() -> str:
@@ -27,7 +28,7 @@ def show_setup() -> None:
     """Print what is installed and what each missing tool would find."""
     languages = find_languages(Path.cwd())
     found, missing = survey(Path.cwd(), languages)
-    names = [name for key, name in LANGUAGE_NAMES.items() if key in languages]
+    names = [name for key, name in CODE_NAMES.items() if key in languages]
     print(f"Groundwork {plugin_version()}")
     print(f"Python: ready (version {platform.python_version()})")
     print(f"Languages found: {', '.join(names) or 'none yet'}")
@@ -101,6 +102,9 @@ def run(arguments: list[str]) -> int:
     rules.add_argument(
         "--topic", type=topic_names, help="such as code,design. Leave out for an overview"
     )
+    languages = commands.add_parser("languages", help="recommend a language for a new project")
+    languages.add_argument("--kind", choices=list(load_kinds()), help="leave out to list them")
+    add_plan_commands(commands.add_parser("plan", help="check a plan and follow its steps"))
     add_commands(commands.add_parser("states", help="find hidden states and test them"))
     commands.add_parser("guide", help="show how to review and save findings")
     add_audit_commands(commands)
@@ -109,6 +113,11 @@ def run(arguments: list[str]) -> int:
     if options.command == "setup":
         show_setup()
         return 0
+    if options.command == "languages":
+        show_languages(Path.cwd(), options.kind)
+        return 0
+    if options.command == "plan":
+        return run_plan(options)
     if options.command == "states":
         return run_states(options)
     if options.command == "guide":

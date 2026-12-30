@@ -4,14 +4,18 @@ Groundwork helps AI coding tools plan new projects and audit existing ones. Both
 
 **Groundwork does not check security.** Use a separate security review before you publish an app.
 
-**This is an early version.** It can audit projects, and find hidden states in code. It cannot write full plans yet.
+**This is an early version.** It can plan, build and audit projects. Its design advice is still basic.
 
 | Skill | Use it to |
 |---|---|
-| `code-plan` | Plan a new project before any code is written |
+| `code-plan` | Plan a new project, then build it in small steps once you approve |
 | `code-audit` | Check an existing project, then fix only what you pick |
 
 Both load two smaller skills when they need them: `code-quality` and `code-ux`. To save time and tokens, ask for only the part you want, such as "audit the design".
+
+## What it saves
+
+`code-plan` saves the plan as `PLAN.md` in your project. A `.groundwork` folder beside it holds the design's state models, your approval and the finished steps. Keep both with your project. An audit saves its results in a temporary folder outside your project.
 
 ## What you need
 
