@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Search</title>
+<p>Don't worry: loading = fun</p>
+<button onclick="cancelled = true">Cancel</button>
+<script>
+  let loading = false;
+  let error = null;
+  let cancelled = false;
+
+  async function search(words) {
+    loading = true;
+    error = null;
+    try {
+      const reply = await fetch("/search?q=" + encodeURIComponent(words));
+      show(await reply.json());
+      loading = false;
+    } catch {
+      error = "failed";
+    }
+  }
+</script>

@@ -9,4 +9,5 @@
 - Added 69 rules for security, clean code, plain language, efficiency and design.
 - Added the Groundwork style, which users can replace with their own.
 - Added `gw rules`, which shows only the rules that suit a project.
+- Added `gw states`, which finds hidden states in Python, JavaScript and TypeScript. It then tests which bad states can happen.
 - Changed the set-up check to list only the tools that suit the project, in clearer words.

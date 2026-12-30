@@ -1,5 +1,7 @@
 """Shared paths and helpers for the build tests."""
 
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -27,7 +29,20 @@ def read_json(path: Path) -> dict[str, Any]:
 
 
 def run_gw(*args: str, cwd: Path) -> subprocess.CompletedProcess[str]:
-    """Run gw.py as a user would, from another folder."""
+    """Run a gw command from another folder, without the wait to start a new program."""
+    from groundwork.cli import run
+
+    out, errors = io.StringIO(), io.StringIO()
+    with contextlib.chdir(cwd), contextlib.redirect_stdout(out), contextlib.redirect_stderr(errors):
+        try:
+            code = run(list(args))
+        except SystemExit as stop:
+            code = int(stop.code or 0)
+    return subprocess.CompletedProcess(args, code, out.getvalue(), errors.getvalue())
+
+
+def start_gw(*args: str, cwd: Path) -> subprocess.CompletedProcess[str]:
+    """Start gw.py as a separate program, exactly as a user would."""
     return subprocess.run(
         [sys.executable, str(SHARED / "gw.py"), *args],
         cwd=cwd,

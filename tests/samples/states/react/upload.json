@@ -1,0 +1,18 @@
+{
+  "variables": {
+    "busy": {"code": "Upload.jsx#busy@Upload", "values": [false, true]},
+    "done": {"code": "Upload.jsx#done@Upload", "values": [false, true]},
+    "waiting": {"code": null, "values": ["none", "one"]}
+  },
+  "start": {"busy": [false], "done": [false], "waiting": ["none"]},
+  "start_at": ["Upload.jsx:4", "Upload.jsx:5"],
+  "changes": [
+    {"name": "press send", "when": {"busy": [false]}, "when_at": ["Upload.jsx:16"],
+     "set": {"busy": [true], "done": [false], "waiting": ["one"]},
+     "at": ["Upload.jsx:8", "Upload.jsx:9"]},
+    {"name": "reply arrives", "when": {"waiting": ["one"]},
+     "set": {"busy": [false], "done": [true], "waiting": ["none"]},
+     "at": ["Upload.jsx:11", "Upload.jsx:12"]}
+  ],
+  "never": [{"name": "busy and done", "when": {"busy": [true], "done": [true]}}]
+}

@@ -1,0 +1,16 @@
+{
+  "variables": {
+    "loading": {"code": "loader.py#loading@Loader", "values": [false, true]},
+    "error": {"code": "loader.py#error@Loader", "values": [null, "set"]}
+  },
+  "start": {"loading": [false], "error": [null]},
+  "start_at": ["loader.py:10", "loader.py:11"],
+  "changes": [
+    {"name": "start loading", "set": {"loading": [true]}, "at": ["loader.py:15"]},
+    {"name": "finish", "when": {"loading": [true]}, "when_at": ["loader.py:15"],
+     "set": {"loading": [false]}, "at": ["loader.py:18"]},
+    {"name": "fail", "when": {"loading": [true]}, "when_at": ["loader.py:15"],
+     "set": {"error": ["set"]}, "at": ["loader.py:20"]}
+  ],
+  "never": [{"name": "loading and failed", "when": {"loading": [true], "error": ["set"]}}]
+}

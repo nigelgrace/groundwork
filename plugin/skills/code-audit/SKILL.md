@@ -7,7 +7,7 @@ metadata:
 
 # Audit an existing project
 
-This is an early version. It can check the user's set-up and show the rules that suit their project. Say so, and do not claim to have audited the project with Groundwork.
+This is an early version. It can check the user's set-up, show the rules that suit their project and look for hidden states. Say so, and do not claim to have done a full audit with Groundwork.
 
 If a command below has a `$` followed by a name in curly brackets, replace that part with the full path of the folder that holds this file. Run every command from the user's project folder, exactly as written.
 
@@ -28,6 +28,10 @@ Work out the project's types from its files. If a type is unclear, ask. A projec
 `python "${CLAUDE_SKILL_DIR}/../../shared/gw.py" rules --stage audit --type web,accounts`
 
 Put the project's own types in place of `web,accounts`. This prints an overview. Show the user the types you chose and the number of rules for each topic, then stop. Add `--topic security`, or another topic from the overview, only if the user asks to see those rules.
+
+## 3. Look for hidden states, if the user asks
+
+When the user asks about states, or which bad states their code can reach, run `python "${CLAUDE_SKILL_DIR}/../../shared/gw.py" states guide` and follow it.
 
 ## Always
 

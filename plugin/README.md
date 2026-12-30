@@ -2,7 +2,7 @@
 
 Groundwork helps AI coding tools plan new projects and audit existing ones. Both skills use the same rules for security, clean code, plain language and design.
 
-**This is an early version.** So far, it checks which tools you have installed and shows the rules that suit your project. It cannot plan or audit yet.
+**This is an early version.** So far, it checks which tools you have installed and shows the rules that suit your project. It can also find hidden states in code, and test which bad ones can happen. It cannot write full plans or do full audits yet.
 
 | Skill | Use it to |
 |---|---|

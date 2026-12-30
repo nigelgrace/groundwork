@@ -2,12 +2,15 @@
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["samples"]
 # Stops tests leaving cached files inside the plugin folder.
 addopts = "-p no:cacheprovider"
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Samples hold faults on purpose.
+extend-exclude = ["tests/samples"]
 
 [tool.ruff.lint]
 # S = security, B = likely bugs, D = missing descriptions, PTH = safe path handling.
@@ -27,3 +30,4 @@ ignore = [
 strict = true
 files = ["plugin/shared", "tests"]
 mypy_path = ["plugin/shared"]
+exclude = ["tests/samples"]

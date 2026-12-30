@@ -7,7 +7,7 @@ from pathlib import Path
 
 import gw
 import pytest
-from conftest import PLUGIN, SHARED, read_json, run_gw
+from conftest import PLUGIN, SHARED, read_json, start_gw
 from groundwork import languages, tools
 
 MAX_OUTPUT_LINES = 60
@@ -23,7 +23,7 @@ def make_program(folder: Path, name: str) -> None:
 
 def test_setup_works_from_any_folder(tmp_path: Path) -> None:
     """Users run the command from their own project, not from the plugin."""
-    result = run_gw("setup", cwd=tmp_path)
+    result = start_gw("setup", cwd=tmp_path)
     assert result.returncode == 0, result.stderr
     assert f"Groundwork {read_json(PLUGIN / 'plugin.json')['version']}" in result.stdout
     assert "Python: ready" in result.stdout
@@ -33,7 +33,7 @@ def test_setup_works_from_any_folder(tmp_path: Path) -> None:
 def test_setup_lists_only_tools_that_suit_the_project(tmp_path: Path) -> None:
     """A Python project must not be told about JavaScript tools."""
     (tmp_path / "app.py").touch()
-    output = run_gw("setup", cwd=tmp_path).stdout
+    output = start_gw("setup", cwd=tmp_path).stdout
     assert "Languages found: Python" in output
     assert "gitleaks" in output
     assert "ruff" in output
@@ -42,7 +42,7 @@ def test_setup_lists_only_tools_that_suit_the_project(tmp_path: Path) -> None:
 
 def test_setup_wording_is_clear(tmp_path: Path) -> None:
     """A user asked what "checks not checked" meant, so keep that wording out."""
-    output = run_gw("setup", cwd=tmp_path).stdout.lower()
+    output = start_gw("setup", cwd=tmp_path).stdout.lower()
     assert "not checked" not in output
     assert "tsc" not in output, "A project with no code needs no language tools"
 
@@ -58,14 +58,14 @@ def test_languages_ignore_other_peoples_code(tmp_path: Path) -> None:
 def test_setup_changes_no_files(tmp_path: Path) -> None:
     """The plugin folder can be read-only, and the project must stay untouched."""
     before = sorted(PLUGIN.rglob("*"))
-    run_gw("setup", cwd=tmp_path)
+    start_gw("setup", cwd=tmp_path)
     assert sorted(PLUGIN.rglob("*")) == before
     assert list(tmp_path.iterdir()) == []
 
 
 def test_unknown_command_fails(tmp_path: Path) -> None:
     """A mistyped command must never look like a passed check."""
-    result = run_gw("no-such-command", cwd=tmp_path)
+    result = start_gw("no-such-command", cwd=tmp_path)
     assert result.returncode == 2
     assert "no-such-command" in result.stderr
 
@@ -74,7 +74,7 @@ def test_a_project_cannot_replace_groundwork_code(tmp_path: Path) -> None:
     """Python files in the project must not load in place of the real ones."""
     for name in ("groundwork", "argparse", "json"):
         (tmp_path / f"{name}.py").write_text("raise SystemExit('hijacked')", encoding="utf-8")
-    result = run_gw("setup", cwd=tmp_path)
+    result = start_gw("setup", cwd=tmp_path)
     assert result.returncode == 0
     assert "hijacked" not in result.stdout + result.stderr
 

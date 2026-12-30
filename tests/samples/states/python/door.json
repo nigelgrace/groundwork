@@ -1,0 +1,17 @@
+{
+  "variables": {
+    "is_open": {"code": "door.py#is_open@Door", "values": [false, true]},
+    "is_locked": {"code": "door.py#is_locked@Door", "values": [false, true]}
+  },
+  "start": {"is_open": [false], "is_locked": [false]},
+  "start_at": ["door.py:8", "door.py:9"],
+  "changes": [
+    {"name": "open", "when": {"is_locked": [false]}, "when_at": ["door.py:12"],
+     "set": {"is_open": [true]}, "at": ["door.py:13"]},
+    {"name": "close", "set": {"is_open": [false]}, "at": ["door.py:16"]},
+    {"name": "lock", "when": {"is_open": [false]}, "when_at": ["door.py:19"],
+     "set": {"is_locked": [true]}, "at": ["door.py:20"]},
+    {"name": "unlock", "set": {"is_locked": [false]}, "at": ["door.py:23"]}
+  ],
+  "never": [{"name": "open and locked", "when": {"is_open": [true], "is_locked": [true]}}]
+}

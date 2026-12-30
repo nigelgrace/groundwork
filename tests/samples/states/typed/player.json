@@ -1,0 +1,17 @@
+{
+  "variables": {
+    "state": {"code": "player.ts#state@Player", "values": ["stopped", "playing"]},
+    "track": {"code": "player.ts#track@Player", "values": [null, "set"]},
+    "starting": {"code": null, "values": ["no", "yes"]}
+  },
+  "start": {"state": ["stopped"], "track": [null], "starting": ["no"]},
+  "start_at": ["player.ts:9", "player.ts:11"],
+  "changes": [
+    {"name": "choose track", "set": {"track": ["set"], "starting": ["yes"]}, "at": ["player.ts:14"]},
+    {"name": "begin playing", "when": {"starting": ["yes"]},
+     "set": {"state": ["playing"], "starting": ["no"]}, "at": ["player.ts:16"]},
+    {"name": "stop", "set": {"state": ["stopped"], "track": [null]},
+     "at": ["player.ts:20", "player.ts:21"]}
+  ],
+  "never": [{"name": "playing nothing", "when": {"state": ["playing"], "track": [null]}}]
+}

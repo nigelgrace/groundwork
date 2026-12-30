@@ -1,0 +1,17 @@
+{
+  "variables": {
+    "loading": {"code": "search.html#loading@file", "values": [false, true]},
+    "error": {"code": "search.html#error@file", "values": [null, "set"]}
+  },
+  "start": {"loading": [false], "error": [null]},
+  "start_at": ["search.html:6", "search.html:7"],
+  "changes": [
+    {"name": "start search", "set": {"loading": [true], "error": [null]},
+     "at": ["search.html:11", "search.html:12"]},
+    {"name": "show results", "when": {"loading": [true]}, "when_at": ["search.html:11"],
+     "set": {"loading": [false]}, "at": ["search.html:16"]},
+    {"name": "fail", "when": {"loading": [true]}, "when_at": ["search.html:11"],
+     "set": {"error": ["set"]}, "at": ["search.html:18"]}
+  ],
+  "never": [{"name": "loading and failed", "when": {"loading": [true], "error": ["set"]}}]
+}

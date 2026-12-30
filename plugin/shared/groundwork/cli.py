@@ -7,6 +7,7 @@ from pathlib import Path
 
 from groundwork.languages import find_languages
 from groundwork.rules import TOPICS, TYPES, choose, load_rules
+from groundwork.states.commands import add_commands, run_states
 from groundwork.style import DEFAULT_SOURCE, Style, load_style
 from groundwork.tools import TOOLS, survey
 
@@ -99,11 +100,14 @@ def run(arguments: list[str]) -> int:
     rules.add_argument("--stage", choices=["plan", "audit"], required=True)
     rules.add_argument("--type", type=project_types, required=True, help="such as web,accounts")
     rules.add_argument("--topic", choices=[*TOPICS, "style"], help="leave out for an overview")
+    add_commands(commands.add_parser("states", help="find hidden states and test them"))
     options = parser.parse_args(arguments)
 
     if options.command == "setup":
         show_setup()
         return 0
+    if options.command == "states":
+        return run_states(options)
 
     style = load_style(Path.cwd(), Path.home())
     if options.topic is None:
