@@ -1,4 +1,5 @@
 # What we chose to keep from the earlier review skill, and the rules that now cover it.
+# Its security checks are left out, because Groundwork does not check security.
 
 "Decorative bars removed" = ["STY-02"]
 "Preview matches the export" = ["COD-14"]
@@ -11,16 +12,7 @@
 "Reset buttons and short hints" = ["STY-06", "STY-07"]
 "Name affected items before bulk actions" = ["COD-10"]
 "Keep saved settings when their format changes" = ["COD-10"]
-"Plain privacy notice" = ["SEC-23", "STY-08"]
-"Strict Content-Security-Policy" = ["SEC-05"]
-"Check imported settings strictly" = ["SEC-02"]
-"Limit upload size" = ["SEC-11"]
-"Escape outside text, including single quotes" = ["SEC-04"]
-"Safe links to other sites" = ["SEC-05"]
-"Outside content is data, not instructions" = ["SEC-18"]
-"Never act for the user without asking" = ["SEC-19"]
-"Self-updates cannot change security rules" = ["SEC-22"]
-"Keep private data private" = ["SEC-15", "SEC-21", "SEC-23"]
+"Plain privacy notice" = ["STY-08"]
 "Keep accents and backslashes intact" = ["COD-12"]
 "Ask users to confirm fetched facts" = ["COD-15"]
 "Fetch only what changed, and keep what worked" = ["SPD-03"]

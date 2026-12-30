@@ -1,5 +1,6 @@
 """Load the rules and choose the ones that suit a project."""
 
+import argparse
 import tomllib
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -8,7 +9,6 @@ from pathlib import Path
 RULES_FOLDER = Path(__file__).resolve().parents[1] / "rules"
 
 TOPICS = {
-    "security": "keeping data and users safe",
     "code": "clean, reliable code",
     "text": "plain language in code and on screen",
     "speed": "efficient code and AI use",
@@ -22,7 +22,6 @@ TYPES = {
     "desktop": "an app with windows",
     "cli": "a command or script",
     "export": "makes documents or print",
-    "accounts": "has sign-in or personal data",
     "ai": "sends requests to an AI model",
     "skill": "instructions for an AI tool",
 }
@@ -40,6 +39,15 @@ class Rule:
     plan: str
     audit: str
     checked_by: tuple[str, ...]
+
+
+def topic_names(text: str) -> list[str]:
+    """Return the topics in a list such as "code,design", each one once."""
+    names = list(dict.fromkeys(part.strip() for part in text.split(",") if part.strip()))
+    known = [*TOPICS, "style"]
+    if not names or not set(names) <= set(known):
+        raise argparse.ArgumentTypeError(f"choose from: {', '.join(known)}")
+    return names
 
 
 def load_rules() -> list[Rule]:

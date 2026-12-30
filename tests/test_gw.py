@@ -35,7 +35,7 @@ def test_setup_lists_only_tools_that_suit_the_project(tmp_path: Path) -> None:
     (tmp_path / "app.py").touch()
     output = start_gw("setup", cwd=tmp_path).stdout
     assert "Languages found: Python" in output
-    assert "gitleaks" in output
+    assert "ruff" in output
     assert "ruff" in output
     assert "eslint" not in output
 
@@ -84,14 +84,14 @@ def test_finds_tools_but_ignores_ones_inside_the_project(
 ) -> None:
     """A project could plant a fake tool, so only trust tools outside it."""
     project, installed = tmp_path / "project", tmp_path / "installed"
-    make_program(project, "semgrep")
+    make_program(project, "mypy")
     make_program(project / "bin", "ruff")
-    make_program(installed, "gitleaks")
+    make_program(installed, "ruff")
     monkeypatch.setenv("PATH", os.pathsep.join([".", "", str(project / "bin"), str(installed)]))
     monkeypatch.chdir(project)
     found, missing = tools.survey(project, {"python"})
-    assert found == ["gitleaks"]
-    assert {"semgrep", "ruff"} <= set(missing)
+    assert found == ["ruff"]
+    assert "mypy" in missing
 
 
 @pytest.mark.parametrize(

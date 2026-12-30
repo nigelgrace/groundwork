@@ -1,0 +1,53 @@
+# The planted faults in the "invoices" sample. See flawed.toml for the format.
+
+[file-name-from-customer]
+rules = ["COD-11"]
+places = ["invoices.py:71-73"]
+
+[sends-customer-details]
+rules = ["TXT-06"]
+places = ["invoices.py:106-111", "README.md:3"]
+
+[two-vat-rates]
+rules = ["COD-07", "COD-14"]
+places = ["invoices.py:18-19", "printing.py:5"]
+
+[untrue-comment]
+rules = ["TXT-01", "TXT-06", "COD-07"]
+places = ["invoices.py:18"]
+
+[total-not-updated]
+rules = ["COD-08", "COD-01"]
+places = ["invoices.py:56-59", "invoices.py:49-54"]
+
+[says-saved-after-failure]
+rules = ["COD-05", "COD-01"]
+places = ["invoices.py:75-82"]
+
+[no-text-encoding]
+rules = ["COD-12"]
+places = ["invoices.py:75-82"]
+
+[reused-invoice-number]
+rules = ["COD-09", "COD-10"]
+places = ["invoices.py:47"]
+
+[deletes-without-asking]
+rules = ["COD-10"]
+places = ["invoices.py:89-92", "invoices.py:94-99"]
+
+[bad-price-not-handled]
+rules = ["COD-11", "COD-05"]
+places = ["invoices.py:49-54"]
+
+[waits-forever]
+rules = ["SPD-04"]
+places = ["invoices.py:101-104", "invoices.py:106-111"]
+
+[unclear-error]
+rules = ["TXT-04"]
+places = ["invoices.py:106-111"]
+
+[hard-to-see]
+rules = ["DES-06"]
+places = ["invoices.py:32"]

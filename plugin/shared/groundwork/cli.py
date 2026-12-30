@@ -5,8 +5,10 @@ import json
 import platform
 from pathlib import Path
 
+from groundwork.audit.commands import add_commands as add_audit_commands
+from groundwork.audit.commands import run_audit
 from groundwork.languages import find_languages
-from groundwork.rules import TOPICS, TYPES, choose, load_rules
+from groundwork.rules import RULES_FOLDER, TOPICS, TYPES, choose, load_rules, topic_names
 from groundwork.states.commands import add_commands, run_states
 from groundwork.style import DEFAULT_SOURCE, Style, load_style
 from groundwork.tools import TOOLS, survey
@@ -56,10 +58,7 @@ def show_topic(stage: str, types: set[str], topic: str) -> None:
         if stage == "plan":
             print(f"{rule.id} {rule.priority}: {rule.title}. {rule.plan}")
         else:
-            print(
-                f"{rule.id} {rule.priority}: {rule.title}. {rule.audit} "
-                f"[{', '.join(rule.checked_by)}]"
-            )
+            print(f"{rule.id} {rule.priority}: {rule.title}. {rule.audit}")
 
 
 def style_lines(types: set[str], style: Style) -> list[str]:
@@ -98,9 +97,13 @@ def run(arguments: list[str]) -> int:
         epilog="Project types: " + "; ".join(f"{name} ({about})" for name, about in TYPES.items()),
     )
     rules.add_argument("--stage", choices=["plan", "audit"], required=True)
-    rules.add_argument("--type", type=project_types, required=True, help="such as web,accounts")
-    rules.add_argument("--topic", choices=[*TOPICS, "style"], help="leave out for an overview")
+    rules.add_argument("--type", type=project_types, required=True, help="such as web,server")
+    rules.add_argument(
+        "--topic", type=topic_names, help="such as code,design. Leave out for an overview"
+    )
     add_commands(commands.add_parser("states", help="find hidden states and test them"))
+    commands.add_parser("guide", help="show how to review and save findings")
+    add_audit_commands(commands)
     options = parser.parse_args(arguments)
 
     if options.command == "setup":
@@ -108,14 +111,20 @@ def run(arguments: list[str]) -> int:
         return 0
     if options.command == "states":
         return run_states(options)
+    if options.command == "guide":
+        print((RULES_FOLDER.parent / "review.md").read_text(encoding="utf-8"))
+        return 0
+    if options.command in {"scan", "report", "select", "guard"}:
+        return run_audit(options)
 
     style = load_style(Path.cwd(), Path.home())
     if options.topic is None:
         show_overview(options.stage, options.type, style)
-    elif options.topic == "style":
-        show_style(options.type, style)
-    else:
-        show_topic(options.stage, options.type, options.topic)
-    if style.problem and options.topic in (None, "style"):
+    for topic in options.topic or []:
+        if topic == "style":
+            show_style(options.type, style)
+        else:
+            show_topic(options.stage, options.type, topic)
+    if style.problem and (options.topic is None or "style" in options.topic):
         print(f"Note: {style.problem} Using {DEFAULT_SOURCE} instead.")
     return 0

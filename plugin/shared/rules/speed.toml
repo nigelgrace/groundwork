@@ -45,7 +45,7 @@ priority = "Medium"
 types = ["all"]
 title = "Do not load everything at once"
 plan = "What is the largest file or list it must handle?"
-audit = "Look for whole files or full lists held in memory when parts would do."
+audit = "Look for whole files or full lists that are held in memory or sent when parts would do."
 checked_by = ["model"]
 
 [SPD-07]

@@ -2,7 +2,7 @@
 
 A plugin for AI coding tools that plans new projects and audits existing ones. For what it does and what you need, see the [plugin guide](plugin/README.md).
 
-**This is an early version.** So far, it checks which tools you have installed and shows the rules that suit your project. It can also find hidden states in code, and test which bad ones can happen. It cannot write full plans or do full audits yet.
+**This is an early version.** It can audit projects, and find hidden states in code. It cannot write full plans yet.
 
 ## Folders
 

@@ -4,8 +4,8 @@
 # - groundwork-style.toml in a project folder, for that project only
 # - .groundwork/style.toml in your user folder, for all your projects
 #
-# Your file replaces this one. It cannot change any security or quality rule.
-# Allowed types: all, web, server, desktop, cli, export, accounts, ai, skill.
+# Your file replaces this one. It cannot change any rule.
+# Allowed types: all, web, server, desktop, cli, export, ai, skill.
 
 [STY-01]
 types = ["all"]
@@ -36,7 +36,7 @@ types = ["web", "desktop"]
 text = "Put short hints beside the thing they explain, such as (drag to reorder)."
 
 [STY-08]
-types = ["web", "desktop", "accounts"]
+types = ["web", "desktop"]
 text = "Explain privacy in a short, plain note that users can open at any time."
 
 [STY-09]

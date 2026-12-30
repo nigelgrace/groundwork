@@ -1,0 +1,5 @@
+{
+  "smtp_server": "mail.workshop.example",
+  "smtp_user": "accounts",
+  "smtp_password": "Lathe-and-Chisel-88"
+}

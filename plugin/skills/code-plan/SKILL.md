@@ -1,6 +1,6 @@
 ---
 name: code-plan
-description: Plan a new app or coding project before any code is written, covering security, clean code, plain language and design. Use for "plan a new app", "start a new project", "kick off a build" or "code-plan". Not for checking existing code.
+description: Plan a new app or coding project before any code is written, covering clean code, plain language, speed and design. Use for "plan a new app", "start a new project", "kick off a build" or "code-plan". Not for checking existing code or for security.
 metadata:
   author: Nige Grace
 ---
@@ -23,15 +23,20 @@ If a command below has a `$` followed by a name in curly brackets, replace that 
 ## 2. Find the right rules
 
 Work out the project's types from what the user asked for. If a type is unclear, ask. A project can have several:
-`web`, `server`, `desktop`, `cli`, `export` (makes documents), `accounts` (sign-in or personal data), `ai` (uses an AI model), `skill` (instructions for an AI tool).
+`web`, `server`, `desktop`, `cli`, `export` (makes documents), `ai` (uses an AI model), `skill` (instructions for an AI tool).
 
-`python "${CLAUDE_SKILL_DIR}/../../shared/gw.py" rules --stage plan --type web,accounts`
+`python "${CLAUDE_SKILL_DIR}/../../shared/gw.py" rules --stage plan --type web,server`
 
-Put the project's own types in place of `web,accounts`. This prints an overview. Show the user the types you chose and the number of rules for each topic, then stop. Add `--topic security`, or another topic from the overview, only if the user asks to see those rules.
+Put the project's own types in place of `web,server`. This prints an overview. Show the user the types you chose and the number of rules for each topic, then stop.
 
-## 3. Test the states, if the user asks
+## 3. Plan one part, if the user asks
 
-When the user wants to check a design's states, run `python "${CLAUDE_SKILL_DIR}/../../shared/gw.py" states guide` and follow "For a new design".
+Load only the sub-skill for that part, by name, and follow "In a plan". If you cannot load it by name, read its file at `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`.
+
+| Part | Sub-skill |
+|---|---|
+| Code, states, wording or speed | `code-quality` |
+| Screens, looks or accessibility | `code-ux` |
 
 ## Always
 

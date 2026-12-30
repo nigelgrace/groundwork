@@ -17,8 +17,6 @@ class Tool:
 
 
 TOOLS = {
-    "gitleaks": Tool("exposed passwords and keys"),
-    "semgrep": Tool("security mistakes"),
     "ruff": Tool("common Python mistakes", frozenset({"python"})),
     "mypy": Tool("Python type mistakes", frozenset({"python"})),
     "eslint": Tool("common JavaScript mistakes", frozenset({"javascript", "typescript"})),

@@ -7,22 +7,13 @@ project's files. It is not a sandbox.
 
 import os
 import shutil
-import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
-from groundwork.tools import find_tool, trusted_folders
+from groundwork.programs import ProgramError, program_path, run_program
 
 LONGEST_RUN_SECONDS = 60
 MOST_COPIED_BYTES = 300_000_000
-
-# The only settings passed on. Others can hold passwords and keys.
-SAFE_SETTINGS = {"PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "LANG", "LC_ALL"}
-
-
-class ProofError(ValueError):
-    """The test could not be run. The message says why."""
 
 
 def left_out(folder: str, names: list[str]) -> set[str]:
@@ -43,50 +34,21 @@ def copied_size(project: Path) -> int:
     return total
 
 
-def program_path(name: str, project: Path) -> str:
-    """Return the full path of the program that runs the test."""
-    if name in {"python", "python3"}:
-        return sys.executable
-    found = find_tool(name, trusted_folders(project)) if Path(name).name == name else None
-    if not found:
-        raise ProofError(f'"{name}" is not installed, or is inside the project')
-    if os.name == "nt" and found.suffix.lower() not in {".exe", ".com"}:
-        # Windows can misread special characters passed to .cmd and .bat files.
-        raise ProofError(f'"{name}" is a script. Use the program that runs it, such as node')
-    return str(found)
-
-
 def run_proof(project: Path, bad_state: str, test: Path, command: list[str]) -> tuple[bool, str]:
     """Return whether the test reached the bad state, and the end of its output."""
     if not test.is_file():
-        raise ProofError("the test file does not exist")
+        raise ProgramError("the test file does not exist")
     if not command:
-        raise ProofError('no command was given after "--"')
+        raise ProgramError('no command was given after "--"')
     program = program_path(command[0], project)
     if copied_size(project) > MOST_COPIED_BYTES:
-        raise ProofError("the project is too large to copy")
+        raise ProgramError("the project is too large to copy")
     with tempfile.TemporaryDirectory(prefix="groundwork-", ignore_cleanup_errors=True) as temp:
         copy, home = Path(temp) / "project", Path(temp) / "home"
         shutil.copytree(project, copy, ignore=left_out)
         home.mkdir()
         shutil.copy(test, copy / test.name)
-        settings = {k: v for k, v in os.environ.items() if k.upper() in SAFE_SETTINGS}
-        settings |= {"HOME": str(home), "USERPROFILE": str(home)}
-        settings |= {"TEMP": temp, "TMP": temp, "TMPDIR": temp, "PYTHONIOENCODING": "utf-8"}
-        try:
-            result = subprocess.run(  # noqa: S603 - a fixed program and a list, never a shell
-                [program, *command[1:]],
-                cwd=copy,
-                env=settings,
-                capture_output=True,
-                stdin=subprocess.DEVNULL,
-                timeout=LONGEST_RUN_SECONDS,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            raise ProofError(f"the test took over {LONGEST_RUN_SECONDS} seconds") from None
-        except OSError:
-            raise ProofError("the test could not be started") from None
+        result = run_program([program, *command[1:]], copy, home, LONGEST_RUN_SECONDS)
     output = (result.stdout + b"\n" + result.stderr).decode("utf-8", "replace")
     reached = f"REACHED: {bad_state}" in (line.strip() for line in output.splitlines())
     return reached and result.returncode == 0, output[-1500:]

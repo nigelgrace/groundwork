@@ -9,9 +9,10 @@ from typing import Any
 
 import pytest
 from conftest import ROOT, read_json, run_gw
+from groundwork.programs import ProgramError, program_path
 from groundwork.states.finder import find_all, read_project
 from groundwork.states.model import ModelError, explore, parse_model
-from groundwork.states.prove import ProofError, program_path, run_proof
+from groundwork.states.prove import run_proof
 from groundwork.states.python_reader import read_python
 from groundwork.states.script_reader import read_script
 
@@ -424,7 +425,7 @@ def test_a_proof_cannot_see_secrets_or_change_the_project(
 def test_a_proof_refuses_programs_it_cannot_trust(tmp_path: Path) -> None:
     """A project could plant its own version of a program."""
     for name in ("no-such-program", "./python", str(tmp_path / "python.exe")):
-        with pytest.raises(ProofError):
+        with pytest.raises(ProgramError):
             program_path(name, tmp_path)
 
 

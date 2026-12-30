@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from groundwork.files import show
+from groundwork.programs import ProgramError
 from groundwork.states.crosscheck import cross_check
 from groundwork.states.finder import Group, StateValue, find_all, read_project
 from groundwork.states.model import (
@@ -16,7 +17,7 @@ from groundwork.states.model import (
     explore,
     load_model,
 )
-from groundwork.states.prove import ProofError, run_proof
+from groundwork.states.prove import run_proof
 
 GUIDE = Path(__file__).resolve().parents[2] / "states.md"
 
@@ -148,6 +149,6 @@ def run_states(options: argparse.Namespace) -> int:
         if options.action == "check":
             return check(model, project, options.design)
         return prove(model, project, options)
-    except (ModelError, ProofError) as error:
+    except (ModelError, ProgramError) as error:
         print(f"Could not finish: {show(str(error))}.", file=sys.stderr)
         return WRONG_USE

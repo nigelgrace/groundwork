@@ -1,0 +1,55 @@
+# The planted faults in the "flawed" sample. A finding counts if it names one of
+# the rules and covers at least one of these lines. The sample also has security
+# faults, which Groundwork does not check.
+
+[unclear-error]
+rules = ["TXT-04"]
+places = ["app.py:39"]
+
+[query-in-loop]
+rules = ["SPD-02"]
+places = ["app.py:73-77"]
+
+[check-fails-open]
+rules = ["COD-05"]
+places = ["app.py:81-88"]
+
+[stuck-loading]
+rules = ["COD-01"]
+places = ["static/app.js:4-23"]
+
+[late-reply-wins]
+rules = ["COD-13"]
+places = ["static/app.js:11-28"]
+
+[hidden-failure]
+rules = ["COD-05"]
+places = ["static/app.js:31-34"]
+
+[clears-without-asking]
+rules = ["COD-10"]
+places = ["static/app.js:37-39", "static/index.html:14"]
+
+[mouse-only-button]
+rules = ["DES-05"]
+places = ["static/index.html:14"]
+
+[no-label]
+rules = ["DES-07"]
+places = ["static/index.html:11"]
+
+[hard-to-see]
+rules = ["DES-06"]
+places = ["static/style.css:14-16", "static/index.html:12", "static/index.html:15"]
+
+[stock-look]
+rules = ["DES-01"]
+places = ["static/style.css:8-12"]
+
+[untrue-claim]
+rules = ["TXT-06"]
+places = ["README.md:3"]
+
+[two-versions]
+rules = ["COD-07", "COD-16", "TXT-06"]
+places = ["app.py:13", "static/index.html:15"]

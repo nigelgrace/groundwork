@@ -1,0 +1,29 @@
+# The planted faults in the "notes" sample. See flawed.toml for the format.
+
+[untrue-comment]
+rules = ["TXT-06", "TXT-01"]
+places = ["server.js:19"]
+
+[loads-every-note]
+rules = ["SPD-06"]
+places = ["server.js:44-46"]
+
+[no-ai-limits]
+rules = ["SPD-04", "SPD-09"]
+places = ["server.js:58-73"]
+
+[stuck-saving]
+rules = ["COD-01", "COD-05"]
+places = ["public/notes.js:27-34"]
+
+[import-replaces-drafts]
+rules = ["COD-10"]
+places = ["public/notes.js:36-40"]
+
+[removes-by-position]
+rules = ["COD-09", "COD-13"]
+places = ["public/notes.js:11-21"]
+
+[no-visible-focus]
+rules = ["DES-05", "DES-06"]
+places = ["public/notes.css:14"]

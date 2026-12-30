@@ -1,0 +1,15 @@
+body {
+  max-width: 38rem;
+  margin: 2rem auto;
+  color: #1d2a1f;
+  background: #f6f3e8;
+  font: 1.1rem/1.6 Georgia, serif;
+}
+
+button {
+  min-height: 2.75rem;
+  color: #ffffff;
+  background: #2f5d3a;
+  border: 0;
+  outline: none;
+}
