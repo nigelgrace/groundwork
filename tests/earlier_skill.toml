@@ -1,5 +1,4 @@
 # What we chose to keep from the earlier review skill, and the rules that now cover it.
-# Its security checks are left out, because Groundwork does not check security.
 
 "Decorative bars removed" = ["STY-02"]
 "Preview matches the export" = ["COD-14"]

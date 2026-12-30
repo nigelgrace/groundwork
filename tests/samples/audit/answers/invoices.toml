@@ -10,7 +10,7 @@ places = ["invoices.py:106-111", "README.md:3"]
 
 [two-vat-rates]
 rules = ["COD-07", "COD-14"]
-places = ["invoices.py:18-19", "printing.py:5"]
+places = ["invoices.py:18-19", "printing.py:6"]
 
 [untrue-comment]
 rules = ["TXT-01", "TXT-06", "COD-07"]

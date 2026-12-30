@@ -1,5 +1,4 @@
 # One planted fault and one safe version for each rule.
-# Step 4 uses these to build sample projects and measure what an audit finds.
 
 [COD-01]
 bad = "isLoading, error and data are three separate values"
@@ -90,8 +89,8 @@ bad = "Works offline, although it fetches maps"
 good = "Needs the internet to fetch maps"
 
 [TXT-07]
-bad = "Check your CSP"
-good = "Check your Content-Security-Policy (CSP), which limits what a page may load"
+bad = "Check your DNS"
+good = "Check your Domain Name System (DNS) settings, which turn a web name into an address"
 
 [TXT-08]
 bad = "Folder, workspace and project all mean the same thing"

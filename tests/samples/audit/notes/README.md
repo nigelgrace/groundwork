@@ -1,6 +1,6 @@
 # Garden notes
 
-Members of a gardening club share notes and photos.
+Members of a gardening club share notes.
 
 ## Start
 

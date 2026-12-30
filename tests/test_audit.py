@@ -23,7 +23,6 @@ from groundwork.rules import load_rules
 from score_audit import is_found
 
 SAMPLES = ROOT / "tests" / "samples" / "audit"
-CASES = tomllib.loads((ROOT / "tests" / "rule_cases.toml").read_text(encoding="utf-8"))
 MAX_OUTPUT_LINES = 60
 
 
@@ -48,8 +47,8 @@ def finding(**changes: Any) -> dict[str, Any]:  # noqa: ANN401 - any faulty valu
     """Return a valid finding, with some parts changed."""
     return {
         "rule": "COD-05",
-        "title": "A failed check counts as success",
-        "places": ["app.py:87"],
+        "title": "A failed check counts as free",
+        "places": ["app.py:51"],
         "why": "Any error makes the check return True.",
         "fix": "Return False, and record the error.",
         "files": ["app.py"],
@@ -234,7 +233,7 @@ def test_a_score_needs_the_right_lines() -> None:
 def test_report_is_numbered_and_lists_gaps(project: Path) -> None:
     """High findings come first, and gaps are never hidden."""
     folder, _ = scan(project)
-    medium = finding(rule="COD-07", title="Two version numbers", places=["app.py:13"])
+    medium = finding(rule="COD-07", title="Two version numbers", places=["app.py:7"])
     write_review(folder, [medium, finding()])
     result = run_gw("report", str(folder), cwd=project)
     assert result.returncode == 0, result.stdout + result.stderr
@@ -250,7 +249,7 @@ def test_report_waits_until_every_high_lead_is_settled(project: Path) -> None:
     result = run_gw("report", str(folder), cwd=project)
     assert result.returncode == 1
     assert "COD-05 static/app.js:34" in result.stdout
-    assert "COD-05 app.py:87" not in result.stdout
+    assert "COD-05 app.py:51" not in result.stdout
 
 
 @pytest.mark.parametrize(

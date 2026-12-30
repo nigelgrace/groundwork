@@ -1,10 +1,10 @@
 """Make invoices for a small workshop, and save them as files to print."""
 
 import json
-import subprocess
 import tarfile
 import tkinter as tk
 import urllib.request
+import webbrowser
 from datetime import date
 from pathlib import Path
 from tkinter import filedialog
@@ -12,7 +12,7 @@ from tkinter import filedialog
 import printing
 
 FOLDER = Path("invoices")
-UPDATES = "http://updates.workshop.example/latest.py"
+UPDATES = "https://updates.workshop.example/version.txt"
 REPORTS = "https://reports.workshop.example/errors"
 
 # VAT is 17.5%.
@@ -84,7 +84,7 @@ class InvoiceWindow:
     def print_invoice(self) -> None:
         """Make the page to print, then open it."""
         page = printing.write_page(self.as_data(), self.path().with_suffix(".html"))
-        subprocess.run(f'start "" "{page}"', shell=True, check=False)
+        webbrowser.open(page.resolve().as_uri())
 
     def delete(self) -> None:
         """Delete the saved invoice."""
@@ -95,13 +95,13 @@ class InvoiceWindow:
         """Replace the saved invoices with those in a backup file."""
         chosen = filedialog.askopenfilename()
         with tarfile.open(chosen) as backup:
-            backup.extractall(FOLDER, filter="fully_trusted")
+            backup.extractall(FOLDER, filter="data")
         self.show("Restored")
 
     def update(self) -> None:
-        """Fetch the newest version and start it."""
+        """Show the number of the newest version."""
         with urllib.request.urlopen(UPDATES) as reply:
-            exec(reply.read(), {"__name__": "__main__"})
+            self.show(f"Newest version: {reply.read().decode()}")
 
     def report(self, error: Exception) -> None:
         """Send a fault report to the workshop's support team."""

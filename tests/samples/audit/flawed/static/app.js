@@ -15,7 +15,7 @@ async function search(words) {
   try {
     const reply = await fetch("/search?q=" + encodeURIComponent(words));
     const courts = await reply.json();
-    results.innerHTML = courts.map((court) => `<li>${court.name}</li>`).join("");
+    results.replaceChildren(...courts.map(courtItem));
     loading = false;
   } catch {
     failed = true;
@@ -36,4 +36,10 @@ function saveFavourite(name) {
 
 function clearFavourites() {
   localStorage.removeItem("favourites");
+}
+
+function courtItem(court) {
+  const item = document.createElement("li");
+  item.textContent = court.name;
+  return item;
 }

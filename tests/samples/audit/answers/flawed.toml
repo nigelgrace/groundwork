@@ -1,18 +1,17 @@
 # The planted faults in the "flawed" sample. A finding counts if it names one of
-# the rules and covers at least one of these lines. The sample also has security
-# faults, which Groundwork does not check.
+# the rules and covers at least one of these lines.
 
 [unclear-error]
 rules = ["TXT-04"]
-places = ["app.py:39"]
+places = ["app.py:29"]
 
 [query-in-loop]
 rules = ["SPD-02"]
-places = ["app.py:73-77"]
+places = ["app.py:37-41"]
 
 [check-fails-open]
 rules = ["COD-05"]
-places = ["app.py:81-88"]
+places = ["app.py:45-52"]
 
 [stuck-loading]
 rules = ["COD-01"]
@@ -52,4 +51,4 @@ places = ["README.md:3"]
 
 [two-versions]
 rules = ["COD-07", "COD-16", "TXT-06"]
-places = ["app.py:13", "static/index.html:15"]
+places = ["app.py:7", "static/index.html:15"]

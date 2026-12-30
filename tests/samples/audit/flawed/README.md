@@ -1,6 +1,6 @@
 # Court bookings
 
-Members use this app to find a court and see their bookings. It works offline.
+Members use this app to find a court and see if it is free. It works offline.
 
 ## Start
 

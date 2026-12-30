@@ -3,10 +3,6 @@ const saveButton = document.querySelector("#save");
 let drafts = JSON.parse(localStorage.getItem("drafts") ?? "[]");
 let isSaving = false;
 
-function headers() {
-  return { authorization: `Bearer ${localStorage.getItem("sign-in-token")}` };
-}
-
 function showDrafts() {
   list.replaceChildren(
     ...drafts.map((draft, index) => {
@@ -15,7 +11,7 @@ function showDrafts() {
       item.textContent = draft.text;
       remove.textContent = "Remove";
       remove.addEventListener("click", async () => {
-        await fetch(`/drafts/${draft.id}`, { method: "DELETE", headers: headers() });
+        await fetch(`/drafts/${draft.id}`, { method: "DELETE" });
         drafts.splice(index, 1);
         showDrafts();
       });
@@ -29,7 +25,8 @@ saveButton.addEventListener("click", async () => {
   if (isSaving) return;
   isSaving = true;
   saveButton.textContent = "Saving…";
-  await fetch("/drafts", { method: "PUT", headers: headers(), body: JSON.stringify(drafts) });
+  const headers = { "content-type": "application/json" };
+  await fetch("/drafts", { method: "PUT", headers, body: JSON.stringify(drafts) });
   isSaving = false;
   saveButton.textContent = "Save";
 });
