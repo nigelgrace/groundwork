@@ -141,7 +141,8 @@ def test_controls_without_labels_are_noticed() -> None:
 def test_missing_guides_and_tests_are_noticed() -> None:
     """A project needs a guide, a licence and tests."""
     assert {x.rule for x in check_project({"app.py"})} == {"TXT-09", "COD-16", "COD-06"}
-    assert list(check_project({"README.md", "LICENCE", "tests/test_app.py"})) == []
+    for tests in ("tests/test_app.py", "tests.html"):
+        assert list(check_project({"README.md", "LICENCE", tests})) == []
 
 
 def test_every_lead_names_a_real_rule() -> None:

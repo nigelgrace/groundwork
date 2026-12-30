@@ -33,7 +33,14 @@ The parts, what each one does, and which files they go in.
 A table of each part's states, what moves it between them, and what must never happen. Name each state model, such as `save.json`. If nothing has states, write "None" and the reason.
 
 ## Screens
-What each screen shows when empty, loading, failed and full. The look, with real colours, sizes and fonts. Leave this section out if there is no screen or printed page.
+What each screen shows when empty, loading, failed and full. The look, with fonts and sizes. Leave this section out if there is no screen or printed page.
+
+| Colour | Light | Dark |
+|---|---|---|
+| Background | #F6F8FA | #12181E |
+| Text | #1B2733 | #E3E9EE |
+| Accent | #0B7A63 | #4CC9AE |
+| Accent text | #FFFFFF | #08211B |
 
 ## Main decisions
 | Rule | Decision |
@@ -56,6 +63,7 @@ None
 ```
 
 - **Main decisions** must answer every High rule for the project's types. Add other rules only where the decision guides the build.
+- **Colours** are checked for contrast. Use these names: Background, Surface, Structure, Structure text, Text, Muted text, Control border, Accent, Accent text, Error, Success and Warning. Leave out the Dark column if there is one theme.
 - **State models** go in `.groundwork/states/`, one JSON file each. Every path is tried, and a design that allows a bad state fails.
 - **Build steps** are small. Each one leaves something that works and that the user can try. The first should prove the riskiest part.
 - **Open questions** must be settled with the user before approval. Do not hide a guess. If you assumed something, say so in the section it affects.

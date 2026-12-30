@@ -6,6 +6,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
+from groundwork.design.colour import HEX, faulty_pairs
 from groundwork.files import read_text
 from groundwork.rules import TYPES, choose, load_rules
 from groundwork.states.model import ModelError, explore, load_model
@@ -20,6 +21,7 @@ SECTIONS: tuple[str, ...] = (
 )
 SCREEN_SECTION = "Screens"
 TYPES_WITH_SCREENS = {"web", "desktop", "export"}
+NEEDED_COLOURS = ("background", "text", "accent", "accent text")
 
 FEWEST_WORDS = 4
 # The user has to read the plan. A bigger project has more steps, so it may say more.
@@ -62,6 +64,11 @@ def without_code(text: str) -> str:
     return re.sub(r"`[^`\n]*`", "code", text)
 
 
+def count_words(text: str) -> int:
+    """Count words, leaving out marks such as the "|" in a table."""
+    return sum(any(c.isalnum() for c in word) for word in without_code(text).split())
+
+
 def table_rows(text: str) -> Iterator[list[str]]:
     """Yield the cells of each table row, leaving out the headings."""
     in_body = False
@@ -69,7 +76,9 @@ def table_rows(text: str) -> Iterator[list[str]]:
         if not line.startswith("|"):
             in_body = False
             continue
-        cells = [c.strip().strip("*`").strip() for c in re.split(r"(?<!\\)\|", line)[1:]]
+        cells = [
+            c.replace("**", "").replace("`", "").strip() for c in re.split(r"(?<!\\)\|", line)[1:]
+        ]
         if cells and not cells[-1]:
             cells.pop()
         if cells and all(re.fullmatch(r":?-+:?", c) for c in cells):
@@ -142,9 +151,25 @@ def check_steps(plan: Plan) -> Iterator[str]:
         yield "Two build steps have the same name"
 
 
+def check_colours(plan: Plan) -> Iterator[str]:
+    """Yield each pair of planned colours that is too hard to see, in every theme."""
+    themes: list[dict[str, str]] = []
+    for row in table_rows(plan.sections.get("screens", "")):
+        values = [found[0] for cell in row[1:] if (found := HEX.search(cell))]
+        for number, value in enumerate(values):
+            if number == len(themes):
+                themes.append({})
+            themes[number][row[0].lower()] = value
+    missing = [name for name in NEEDED_COLOURS if not themes or name not in themes[0]]
+    if missing:
+        yield f'"Screens" needs a table of colours, one for each row. Add: {", ".join(missing)}'
+    for theme in themes:
+        yield from faulty_pairs(theme)
+
+
 def check_reading(plan: Plan) -> Iterator[str]:
     """Yield what makes the plan hard work to read."""
-    lengths = {name: len(without_code(body).split()) for name, body in plan.sections.items()}
+    lengths = {name: count_words(body) for name, body in plan.sections.items()}
     words = sum(lengths.values())
     most = MOST_WORDS + MOST_WORDS_PER_STEP * len(plan.steps)
     if words > most:
@@ -211,6 +236,8 @@ def check_plan(path: Path, project: Path) -> tuple[Plan, list[str]]:
     if types & TYPES_WITH_SCREENS:
         needed = (*SECTIONS, SCREEN_SECTION)
     problems += check_sections(plan, needed)
+    if types & {"web", "desktop"} and "screens" in plan.sections:
+        problems += check_colours(plan)
     problems += check_decisions(plan, types & set(TYPES))
     problems += check_steps(plan)
     problems += check_reading(plan)

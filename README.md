@@ -2,7 +2,7 @@
 
 A plugin for AI coding tools that plans new projects and audits existing ones. For what it does and what you need, see the [plugin guide](plugin/README.md).
 
-**This is an early version.** It can plan, build and audit projects. Its design advice is still basic.
+**This is an early version.** It can plan, build and audit projects.
 
 ## Folders
 

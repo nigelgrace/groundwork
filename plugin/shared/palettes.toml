@@ -1,0 +1,150 @@
+# Four starting points for a look. Pick by the mood of the app, then change the
+# colours to suit the subject. The preview refuses these colours as they are. "structure" is the 30% and "accent" is the 10%.
+
+[calm]
+about = "Calm and trustworthy: health, money, helpers"
+layout = "workspace"
+font = "system-ui, sans-serif"
+title_font = "system-ui, sans-serif"
+corners = 10
+
+[calm.light]
+background = "#F6F8FA"
+surface = "#FFFFFF"
+structure = "#21618C"
+"structure text" = "#FFFFFF"
+text = "#1B2733"
+"muted text" = "#51606F"
+border = "#D5DDE4"
+"control border" = "#748391"
+accent = "#0B7A63"
+"accent text" = "#FFFFFF"
+error = "#B3261E"
+success = "#1B6B3A"
+warning = "#7A5200"
+
+[calm.dark]
+background = "#12181E"
+surface = "#1A222A"
+structure = "#1D4F72"
+"structure text" = "#F1F6FA"
+text = "#E3E9EE"
+"muted text" = "#A5B2BD"
+border = "#2C3842"
+"control border" = "#75848F"
+accent = "#4CC9AE"
+"accent text" = "#08211B"
+error = "#FF9C92"
+success = "#7FD6A0"
+warning = "#F0C36B"
+
+[editorial]
+about = "Editorial and sharp: documents, research, reading"
+layout = "reading"
+font = "Charter, 'Bitstream Charter', Cambria, Georgia, serif"
+title_font = "'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif"
+corners = 2
+
+[editorial.light]
+background = "#FAF6EE"
+surface = "#FFFDF8"
+structure = "#EAE1D0"
+"structure text" = "#111315"
+text = "#111315"
+"muted text" = "#5C564B"
+border = "#DCD2BF"
+"control border" = "#857B69"
+accent = "#A03E1C"
+"accent text" = "#FFFFFF"
+error = "#A3123A"
+success = "#2F6237"
+warning = "#7A5200"
+
+[editorial.dark]
+background = "#111315"
+surface = "#1A1C1E"
+structure = "#2B2824"
+"structure text" = "#ECE7DD"
+text = "#ECE7DD"
+"muted text" = "#ADA698"
+border = "#35322D"
+"control border" = "#817A6E"
+accent = "#E58A63"
+"accent text" = "#24100A"
+error = "#FF98AC"
+success = "#93CC9B"
+warning = "#E8BF70"
+
+[utility]
+about = "High-contrast utility: dashboards, terminals, tools for experts"
+layout = "dashboard"
+font = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+title_font = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+corners = 4
+
+[utility.dark]
+background = "#16181B"
+surface = "#1E2125"
+structure = "#2A2E34"
+"structure text" = "#E6E8EA"
+text = "#E6E8EA"
+"muted text" = "#A0A7AF"
+border = "#343940"
+"control border" = "#7B838C"
+accent = "#F5B82E"
+"accent text" = "#1D1503"
+error = "#F2A09A"
+success = "#9BCBA6"
+warning = "#E3C587"
+
+[utility.light]
+background = "#F3F4F5"
+surface = "#FFFFFF"
+structure = "#2A2E34"
+"structure text" = "#F3F4F5"
+text = "#1A1D20"
+"muted text" = "#555D66"
+border = "#D3D7DB"
+"control border" = "#747C85"
+accent = "#8A5A00"
+"accent text" = "#FFFFFF"
+error = "#9E3029"
+success = "#2F6540"
+warning = "#735300"
+
+[playful]
+about = "Playful and creative: sound, pictures, ideas"
+layout = "gallery"
+font = "'Trebuchet MS', 'Gill Sans', system-ui, sans-serif"
+title_font = "'Trebuchet MS', 'Gill Sans', system-ui, sans-serif"
+corners = 16
+
+[playful.light]
+background = "#FFFCF5"
+surface = "#FFFFFF"
+structure = "#FFD772"
+"structure text" = "#2A2118"
+text = "#2A2118"
+"muted text" = "#665A4C"
+border = "#EADFCB"
+"control border" = "#8A7C69"
+accent = "#0B716A"
+"accent text" = "#FFFFFF"
+error = "#B0123F"
+success = "#2D6635"
+warning = "#7D4E00"
+
+[playful.dark]
+background = "#1C1A17"
+surface = "#262320"
+structure = "#5A3A33"
+"structure text" = "#FFEDE6"
+text = "#F3ECE2"
+"muted text" = "#BDB2A3"
+border = "#3A3530"
+"control border" = "#8B8073"
+accent = "#5CCFC4"
+"accent text" = "#062420"
+error = "#FF9DB2"
+success = "#9AD3A2"
+warning = "#F2C66D"

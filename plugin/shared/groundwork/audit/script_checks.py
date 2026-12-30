@@ -62,23 +62,3 @@ def find_script_faults(path: str, text: str) -> Iterator[Lead]:
         if token.kind in {"name", "text"}:
             for rule, note in check_token(tokens, i):
                 yield Lead(rule, path, token.line, note)
-
-
-STYLE_PATTERNS = [
-    ("DES-01", "gradient text is a stock AI look", r"background-clip:\s*text"),
-    ("DES-01", "glass panels are a stock AI look", r"backdrop-filter:\s*blur"),
-    (
-        "DES-01",
-        "a purple gradient is a stock AI look",
-        r"gradient\([^;]*(?:purple|violet|indigo|#(?:6366f1|8b5cf6|7c3aed|a855f7|667eea|764ba2))",
-    ),
-    ("DES-05", "keyboard users cannot see where they are", r"outline:\s*(?:none|0)\b"),
-]
-STYLE_CHECKS = [(rule, note, re.compile(p, re.I)) for rule, note, p in STYLE_PATTERNS]
-
-
-def find_style_faults(path: str, text: str) -> Iterator[Lead]:
-    """Yield design leads from styles."""
-    for rule, note, pattern in STYLE_CHECKS:
-        for match in pattern.finditer(text):
-            yield Lead(rule, path, text.count("\n", 0, match.start()) + 1, note)

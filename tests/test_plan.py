@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 from conftest import PLUGIN, run_gw
+from groundwork.plan.document import count_words
 
 GOOD = """# Plan: Pantry list
 
@@ -36,7 +37,14 @@ One page, one style file, and one script for storage.
 | Saving, in `save.json` | ready, saving, failed | saving and failed |
 
 ## 8. Screens
-One list on a cream page (#fbf7ea) with dark green text (#1f3d2b).
+One list on a cream page, with dark green text.
+
+| Colour | Light | Dark |
+|---|---|---|
+| Background | `#fbf7ea` | #14201a |
+| Text | `#1f3d2b` | #e9efe6 |
+| Accent | #a03e1c | #e58a63 |
+| Accent text | #ffffff | #24100a |
 
 ## 9. Main decisions
 | Rule | Decision |
@@ -57,7 +65,7 @@ Saved items are still there after a restart. Run `node --test`.
 ## 12. Build steps
 | Step | What we build | Done when |
 |---|---|---|
-| 1. Storage | Save and load items | Items are still there after a restart |
+| 1. Storage | `save.js` and `load.js` | Items are still there after a restart |
 | 2. List | The page and its search | A search for milk shows only milk |
 
 ## 13. Open questions
@@ -142,6 +150,9 @@ def test_a_good_plan_passes_but_is_not_approved(project: Path) -> None:
         ("None\n", "- Which colour is best?\n", "Settle every open question"),
         ("| COD-05 Failures |", "| COD-06 Failures |", "does not answer COD-05"),
         ("Every task works with Tab, Enter and Escape", "Yes", "does not answer DES-05"),
+        ("| Accent text | #ffffff | #24100a |\n", "", "Add: accent text"),
+        ("| Text | `#1f3d2b` |", "| Text | #a9b8ad |", "text #a9b8ad on background #fbf7ea is 1.9"),
+        ("| #e9efe6 |", "| #3a4a40 |", "text #3a4a40 on background #14201a"),
         ("A search for milk shows only milk", "It works", "how you will know it is done"),
         ("The page and its search", "", "must say what it builds"),
         ("| 2. List |", "| 1. Storage |", "same name"),
@@ -204,6 +215,11 @@ def test_a_plan_must_be_short_enough_to_read(project: Path) -> None:
     assert "to reach about 900: Users (" in output
 
 
+def test_table_marks_are_not_words() -> None:
+    """The check once counted them, and asked for cuts that were not needed."""
+    assert count_words("| Step | Done when |\n|---|---|\n| Save | - It works |") == 6
+
+
 def test_rule_codes_stay_in_one_section(project: Path) -> None:
     """They mean nothing to the user anywhere else."""
     change(project, "One page, one style file", "One page (COD-03, STY-04), one style file")
@@ -247,6 +263,7 @@ def test_a_clear_yes_is_recorded(project: Path, reply: str) -> None:
     code, output = gw(project, "approve", "--reply", reply)
     assert code == 0, output
     assert reply in output
+    assert "What we build: save.js and load.js" in output
     assert "Next, step 1: 1. Storage" in output
     assert gw(project, "status")[0] == 0
 

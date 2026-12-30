@@ -8,6 +8,7 @@ from pathlib import Path
 from groundwork.audit.commands import add_commands as add_audit_commands
 from groundwork.audit.commands import run_audit
 from groundwork.choices import CODE_NAMES, load_kinds, show_languages
+from groundwork.design.commands import add_design_commands, run_design
 from groundwork.languages import find_languages
 from groundwork.plan.commands import add_plan_commands, run_plan
 from groundwork.rules import RULES_FOLDER, TOPICS, TYPES, choose, load_rules, topic_names
@@ -104,6 +105,7 @@ def run(arguments: list[str]) -> int:
     )
     languages = commands.add_parser("languages", help="recommend a language for a new project")
     languages.add_argument("--kind", choices=list(load_kinds()), help="leave out to list them")
+    add_design_commands(commands.add_parser("design", help="choose and check a look"))
     add_plan_commands(commands.add_parser("plan", help="check a plan and follow its steps"))
     add_commands(commands.add_parser("states", help="find hidden states and test them"))
     commands.add_parser("guide", help="show how to review and save findings")
@@ -116,6 +118,8 @@ def run(arguments: list[str]) -> int:
     if options.command == "languages":
         show_languages(Path.cwd(), options.kind)
         return 0
+    if options.command == "design":
+        return run_design(options)
     if options.command == "plan":
         return run_plan(options)
     if options.command == "states":

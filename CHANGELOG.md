@@ -17,3 +17,6 @@
 - Added full plans to `code-plan`: questions, a language recommendation, a plan you approve, and a build in small steps.
 - Added `gw languages` and `gw plan`. The plan check tries every path through the design to look for bad states.
 - Changed the set-up check to list only the tools that suit the project, in clearer words.
+- Added design guidance, four starting palettes in light and dark, and `gw design`. It previews three looks on one page and checks contrast.
+- Added checks for faint text, more stock looks, and parts that stay on screen when they should be hidden.
+- The plan check now tests the contrast of the plan's colours, and no longer counts table marks as words.

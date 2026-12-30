@@ -14,7 +14,8 @@ def check_project(names: set[str]) -> Iterator[Lead]:
     if not any(name.startswith(("licence", "license", "copying")) for name in top):
         yield Lead("COD-16", ".", 0, "there is no licence")
     has_tests = any(
-        re.search(r"(?:^|/)(?:tests?|__tests__|spec)/|[._-](?:test|spec)\.", n) for n in names
+        re.search(r"(?:^|/)(?:tests?|__tests__|spec)/|[._-](?:test|spec)\.|(?:^|/)tests?\.html$", n)
+        for n in names
     )
     has_tests = has_tests or any(re.search(r"(?:^|/)test_\w+\.py$", n) for n in names)
     if not has_tests:

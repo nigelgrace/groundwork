@@ -12,14 +12,16 @@ from groundwork.audit.leads import Lead
 from groundwork.audit.outside_tools import as_dict, run_tools
 from groundwork.audit.project_checks import check_project
 from groundwork.audit.python_checks import find_python_faults
-from groundwork.audit.script_checks import find_script_faults, find_style_faults
+from groundwork.audit.script_checks import find_script_faults
+from groundwork.design.hidden import find_cancelled_hiding
+from groundwork.design.styles import find_emoji_icons, find_style_faults
 from groundwork.files import project_files, read_text
 from groundwork.languages import find_languages
 from groundwork.states.finder import PYTHON_ENDINGS, SCRIPT_ENDINGS, find_all
 from groundwork.states.stuck import find_stuck_flags
 from groundwork.tools import survey
 
-STYLE_ENDINGS = {".css", ".scss", ".less", ".html", ".htm", ".vue", ".svelte"}
+STYLE_ENDINGS = {".css", ".scss", ".less", ".html", ".htm", ".vue", ".svelte", ".jsx", ".tsx"}
 CODE_ENDINGS = PYTHON_ENDINGS | SCRIPT_ENDINGS
 FILES_TO_READ = 15
 
@@ -86,18 +88,24 @@ def check_file(name: str, ending: str, text: str) -> list[Lead]:
         leads += find_stuck_flags(name, text)
     if ending in STYLE_ENDINGS:
         leads += find_style_faults(name, text)
+    elif ending in SCRIPT_ENDINGS:
+        leads += find_emoji_icons(name, text)
     return leads
 
 
 def find_leads(project: Path) -> list[Lead]:
     """Return every lead in the code, without saving an audit or running other tools."""
     leads: list[Lead] = []
+    looks: dict[str, str] = {}
     for path in project_files(project):
         ending = path.suffix.lower()
         text = read_text(path) if ending in CODE_ENDINGS | STYLE_ENDINGS else None
         if text is not None:
-            leads += check_file(path.relative_to(project).as_posix(), ending, text)
-    return leads
+            name = path.relative_to(project).as_posix()
+            leads += check_file(name, ending, text)
+            if ending in STYLE_ENDINGS:
+                looks[name] = text
+    return leads + list(find_cancelled_hiding(looks))
 
 
 def scan_project(project: Path) -> Scan:
@@ -107,6 +115,7 @@ def scan_project(project: Path) -> Scan:
     names = set(prints)
     leads = list(check_project(names))
     reading: list[tuple[str, list[str]]] = []
+    looks: dict[str, str] = {}
     types: set[str] = {"skill"} if any(n.endswith("SKILL.md") for n in names) else set()
     groups, unread_facts = find_all(project)
     unread = {facts.path: facts.problem or "" for facts in unread_facts}
@@ -117,11 +126,14 @@ def scan_project(project: Path) -> Scan:
         if text is None:
             continue
         leads += check_file(name, ending, text)
+        if ending in STYLE_ENDINGS:
+            looks[name] = text
         if ending in CODE_ENDINGS:
             reasons = [label for label, p in RISK_PATTERNS.items() if p.search(text)]
             if reasons:
                 reading.append((name, reasons))
             types |= {label for label, p in TYPE_PATTERNS.items() if p.search(text)}
+    leads += find_cancelled_hiding(looks)
     languages = find_languages(project)
     found, missing = survey(project, languages)
     more, tools = run_tools(project, folder, found)
