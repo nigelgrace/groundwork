@@ -47,6 +47,7 @@ def show_groups(project: Path, first: int) -> int:
     groups, unread = find_all(project)
     print(f"Likely hidden states: {len(groups)}. Most urgent first.")
     print("Left out: single flags, and empty values that one function fills in for itself.")
+    print("The scan reports single flags that a failure can leave on.")
     print('"start" sets the first value. "later" runs after a wait, so check it first.')
     for number, group in enumerate(groups[first - 1 : first - 1 + GROUPS_SHOWN], start=first):
         print(f"{number}. {show(group.path)}, in {show(group.scope)}")

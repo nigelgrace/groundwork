@@ -13,4 +13,5 @@
 - Added full audits to `code-audit`: scan, numbered report, choice of fixes, and a check for unplanned changes.
 - Split the two skills into stages. They now load `code-quality` and `code-ux` only when needed.
 - Removed the security rules and checks.
+- Added a check for flags that stay on after a failure, such as a button stuck on "Saving…".
 - Changed the set-up check to list only the tools that suit the project, in clearer words.

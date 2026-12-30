@@ -727,18 +727,23 @@ def page_code(text: str) -> str:
     return "".join(parts)
 
 
-def read_script(path: str, text: str) -> FileFacts:
-    """Return the facts about one JavaScript, TypeScript or web page file."""
-    facts = FileFacts(path, "script")
-    ending = path.rpartition(".")[2].lower()
+def make_reader(facts: FileFacts, text: str) -> Reader:
+    """Return a reader for one JavaScript, TypeScript or web page file."""
+    ending = facts.path.rpartition(".")[2].lower()
     if ending in {"html", "htm", "vue", "svelte"}:
         text = page_code(text)
     typed = ending in {"ts", "tsx", "mts", "cts", "vue", "svelte"}
     # Flow adds types to ordinary JavaScript files, and says so near the top.
     typed = typed or "@flow" in text[:1_000]
+    tokens = split(text)
+    return Reader(facts, without_marks(tokens) if typed else tokens, typed)
+
+
+def read_script(path: str, text: str) -> FileFacts:
+    """Return the facts about one JavaScript, TypeScript or web page file."""
+    facts = FileFacts(path, "script")
     try:
-        tokens = split(text)
-        Reader(facts, without_marks(tokens) if typed else tokens, typed).read()
+        make_reader(facts, text).read()
     except (IndexError, RecursionError):
         facts.problem = "Groundwork could not read it"
     return facts

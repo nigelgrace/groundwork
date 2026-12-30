@@ -16,6 +16,7 @@ from groundwork.audit.script_checks import find_script_faults, find_style_faults
 from groundwork.files import project_files, read_text
 from groundwork.languages import find_languages
 from groundwork.states.finder import PYTHON_ENDINGS, SCRIPT_ENDINGS, find_all
+from groundwork.states.stuck import find_stuck_flags
 from groundwork.tools import survey
 
 STYLE_ENDINGS = {".css", ".scss", ".less", ".html", ".htm", ".vue", ".svelte"}
@@ -81,6 +82,8 @@ def check_file(name: str, ending: str, text: str) -> list[Lead]:
         leads += find_python_faults(name, text)
     if ending in SCRIPT_ENDINGS:
         leads += find_script_faults(name, text)
+    if ending in CODE_ENDINGS:
+        leads += find_stuck_flags(name, text)
     if ending in STYLE_ENDINGS:
         leads += find_style_faults(name, text)
     return leads

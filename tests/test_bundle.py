@@ -34,6 +34,7 @@ EXPECTED = {
     "shared/groundwork/states/prove.py",
     "shared/groundwork/states/python_reader.py",
     "shared/groundwork/states/script_reader.py",
+    "shared/groundwork/states/stuck.py",
     "shared/groundwork/states/tokens.py",
     "shared/groundwork/style.py",
     "shared/groundwork/tools.py",
