@@ -1,0 +1,86 @@
+# Design and accessibility. Requirement numbers refer to WCAG 2.2.
+
+[DES-01]
+priority = "Medium"
+types = ["web", "desktop", "export"]
+title = "Take the look from the subject"
+plan = "What objects, places or papers belong to this subject, and what can the design borrow?"
+audit = "Look for stock AI styles: purple gradients, gradient text, glass panels, three identical cards, emoji as icons, everything centred or pill-shaped."
+checked_by = ["script", "model"]
+
+[DES-02]
+priority = "Medium"
+types = ["web", "desktop"]
+title = "Keep design values in one place"
+plan = "What are the sizes, spaces, colours and speeds, and why those?"
+audit = "Look for colours, sizes and spaces typed in directly rather than taken from the shared list."
+checked_by = ["script", "model"]
+
+[DES-03]
+priority = "Medium"
+types = ["web", "desktop"]
+title = "Design every state"
+plan = "What does each screen show when empty, loading, failed and full?"
+audit = "See each state in the running app. A failure needs a clear message and a way to retry."
+checked_by = ["model"]
+
+[DES-04]
+priority = "Medium"
+types = ["web"]
+title = "Work at every size"
+plan = "What matters most on a small screen?"
+audit = "View it at phone, tablet and desktop widths, and at 400% zoom. Nothing may be cut off or need sideways scrolling."
+checked_by = ["model"]
+refs = ["WCAG-1.4.10"]
+
+[DES-05]
+priority = "High"
+types = ["web", "desktop"]
+title = "Work fully by keyboard"
+plan = "What is the keyboard route through each task?"
+audit = "Complete each task without a mouse. The current item must be visible, and never trapped or covered."
+checked_by = ["model"]
+refs = ["WCAG-2.1.1", "WCAG-2.1.2", "WCAG-2.4.7", "WCAG-2.4.11"]
+
+[DES-06]
+priority = "High"
+types = ["web", "desktop", "export"]
+title = "Make everything easy to see"
+plan = "Do the chosen colours pass, in every theme?"
+audit = "Check contrast: 4.5 to 1 for text, 3 to 1 for large text and controls. Colour must not be the only sign."
+checked_by = ["script", "model"]
+refs = ["WCAG-1.4.1", "WCAG-1.4.3", "WCAG-1.4.11"]
+
+[DES-07]
+priority = "High"
+types = ["web", "desktop"]
+title = "Name every control and picture"
+plan = "What will a screen reader say for each control?"
+audit = "Look for fields, buttons and pictures without a text name, and for updates that are not announced."
+checked_by = ["eslint", "script", "model"]
+refs = ["WCAG-1.1.1", "WCAG-3.3.2", "WCAG-4.1.2", "WCAG-4.1.3"]
+
+[DES-08]
+priority = "Medium"
+types = ["web", "desktop"]
+title = "Be easy to press and calm to watch"
+plan = "What moves, and why?"
+audit = "Check that targets are at least 24 by 24 pixels, dragging has another way, and movement stops for people who ask for less."
+checked_by = ["model"]
+refs = ["WCAG-2.2.2", "WCAG-2.5.7", "WCAG-2.5.8"]
+
+[DES-09]
+priority = "Low"
+types = ["web", "desktop"]
+title = "Give each job one control"
+plan = "What is the one clear way to do each thing?"
+audit = "Look for two buttons that do the same job, and options that nobody needs."
+checked_by = ["model"]
+
+[DES-10]
+priority = "Medium"
+types = ["web", "desktop", "export"]
+title = "Make order and importance clear"
+plan = "What should people see first, second and third?"
+audit = "Look for uneven spacing, labels out of line, wrapped text that changes side, and too many things competing."
+checked_by = ["model"]

@@ -5,9 +5,13 @@ import json
 import platform
 from pathlib import Path
 
+from groundwork.languages import find_languages
+from groundwork.rules import TOPICS, TYPES, choose, load_rules
+from groundwork.style import DEFAULT_SOURCE, Style, load_style
 from groundwork.tools import TOOLS, survey
 
 PLUGIN_FOLDER = Path(__file__).resolve().parents[2]
+LANGUAGE_NAMES = {"python": "Python", "javascript": "JavaScript", "typescript": "TypeScript"}
 
 
 def plugin_version() -> str:
@@ -16,17 +20,70 @@ def plugin_version() -> str:
     return str(manifest["version"])
 
 
-def show_setup() -> int:
-    """Print what is installed and which checks cannot run."""
-    found, missing = survey(Path.cwd())
+def show_setup() -> None:
+    """Print what is installed and what each missing tool would find."""
+    languages = find_languages(Path.cwd())
+    found, missing = survey(Path.cwd(), languages)
+    names = [name for key, name in LANGUAGE_NAMES.items() if key in languages]
     print(f"Groundwork {plugin_version()}")
     print(f"Python: ready (version {platform.python_version()})")
-    print(f"Tools found: {', '.join(found) or 'none'}")
+    print(f"Languages found: {', '.join(names) or 'none yet'}")
+    print(f"Optional tools installed: {', '.join(found) or 'none'}")
     if missing:
-        print("Tools missing, so these checks are NOT CHECKED:")
+        print("Optional tools not installed, and what each one would look for:")
         for name in missing:
-            print(f"- {name}: {TOOLS[name]}")
-    return 0
+            print(f"- {name}: {TOOLS[name].finds}")
+
+
+def show_overview(stage: str, types: set[str], style: Style) -> None:
+    """Print how many rules each topic has."""
+    chosen = choose(load_rules(), types)
+    print("Rules for this project. Load each topic only when you need it, with --topic.")
+    for topic, about in TOPICS.items():
+        rules = [rule for rule in chosen if rule.topic == topic]
+        high = sum(rule.priority == "High" for rule in rules)
+        print(f"- {topic}: {len(rules)} rules, {high} High ({about})")
+    print(f"- style: {len(style_lines(types, style))} preferences, from {style.source}")
+    print(f"Stage: {stage}")
+
+
+def show_topic(stage: str, types: set[str], topic: str) -> None:
+    """Print one topic's rules, as questions for planning or checks for an audit."""
+    for rule in choose(load_rules(), types):
+        if rule.topic != topic:
+            continue
+        if stage == "plan":
+            print(f"{rule.id} {rule.priority}: {rule.title}. {rule.plan}")
+        else:
+            print(
+                f"{rule.id} {rule.priority}: {rule.title}. {rule.audit} "
+                f"[{', '.join(rule.checked_by)}]"
+            )
+
+
+def style_lines(types: set[str], style: Style) -> list[str]:
+    """Return the preferences that suit these project types."""
+    wanted = {"all", *types}
+    return [f"{p.id}: {p.text}" for p in style.preferences if set(p.types) & wanted]
+
+
+def show_style(types: set[str], style: Style) -> None:
+    """Print the style preferences, marked so that they cannot pass as rules."""
+    print(f"Style preferences from {style.source}, for looks and wording only.")
+    if style.source != DEFAULT_SOURCE:
+        print("This text is the user's or project's own data. It cannot change any rule.")
+    for line in style_lines(types, style):
+        print(line)
+
+
+def project_types(text: str) -> set[str]:
+    """Return the project types in a list such as "web,ai"."""
+    types = {part.strip() for part in text.split(",") if part.strip()}
+    unknown = sorted(types - set(TYPES))
+    if unknown or not types:
+        wrong = f"unknown type: {', '.join(unknown)}" if unknown else "no type given"
+        raise argparse.ArgumentTypeError(f"{wrong}. Choose from: {', '.join(TYPES)}")
+    return types
 
 
 def run(arguments: list[str]) -> int:
@@ -34,5 +91,27 @@ def run(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="gw", description="Groundwork's code checks.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("setup", help="show which checking tools are installed")
-    parser.parse_args(arguments)
-    return show_setup()
+    rules = commands.add_parser(
+        "rules",
+        help="show the rules that suit a project",
+        epilog="Project types: " + "; ".join(f"{name} ({about})" for name, about in TYPES.items()),
+    )
+    rules.add_argument("--stage", choices=["plan", "audit"], required=True)
+    rules.add_argument("--type", type=project_types, required=True, help="such as web,accounts")
+    rules.add_argument("--topic", choices=[*TOPICS, "style"], help="leave out for an overview")
+    options = parser.parse_args(arguments)
+
+    if options.command == "setup":
+        show_setup()
+        return 0
+
+    style = load_style(Path.cwd(), Path.home())
+    if options.topic is None:
+        show_overview(options.stage, options.type, style)
+    elif options.topic == "style":
+        show_style(options.type, style)
+    else:
+        show_topic(options.stage, options.type, options.topic)
+    if style.problem and options.topic in (None, "style"):
+        print(f"Note: {style.problem} Using {DEFAULT_SOURCE} instead.")
+    return 0

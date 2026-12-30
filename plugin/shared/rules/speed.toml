@@ -1,0 +1,82 @@
+# Efficient code, and efficient use of AI.
+
+[SPD-01]
+priority = "Medium"
+types = ["all"]
+title = "Measure before making it faster"
+plan = "How fast must it be, and with how much data?"
+audit = "Time the slow parts with realistic data. Do not report a speed problem without a reason to expect one."
+checked_by = ["model"]
+
+[SPD-02]
+priority = "Medium"
+types = ["all"]
+title = "Do not repeat work in a loop"
+plan = "How will the work grow as data grows?"
+audit = "Look for queries, file reads or requests inside loops, and loops inside loops over the same data."
+checked_by = ["model"]
+
+[SPD-03]
+priority = "Medium"
+types = ["all"]
+title = "Redo only what changed"
+plan = "What must run again when one thing changes or fails?"
+audit = "Change one option and see what reloads. A retry must keep the parts that worked."
+checked_by = ["model"]
+
+[SPD-04]
+priority = "Medium"
+types = ["all"]
+title = "Put limits on waiting"
+plan = "How long should each outside request wait, and how often should it retry?"
+audit = "Look for missing time limits, endless retries, and requests left running when nobody needs them."
+checked_by = ["ruff", "model"]
+
+[SPD-05]
+priority = "Medium"
+types = ["web"]
+title = "Send the browser less"
+plan = "What must load before the page is useful?"
+audit = "Look for large images, unused code and fonts, and anything that delays the first view."
+checked_by = ["model"]
+
+[SPD-06]
+priority = "Medium"
+types = ["all"]
+title = "Do not load everything at once"
+plan = "What is the largest file or list it must handle?"
+audit = "Look for whole files or full lists held in memory when parts would do."
+checked_by = ["model"]
+
+[SPD-07]
+priority = "Medium"
+types = ["ai", "skill"]
+title = "Use code where the answer is exact"
+plan = "Which steps need judgement, and which could be code?"
+audit = "Look for AI doing sums, sorting, checking formats or copying. Move that work into tested code."
+checked_by = ["model"]
+
+[SPD-08]
+priority = "Medium"
+types = ["ai", "skill"]
+title = "Load instructions only when needed"
+plan = "Which instructions does every task need?"
+audit = "Look for set-up steps, rare cases and long guides in the main instructions. Move them to separate files."
+checked_by = ["script", "model"]
+
+[SPD-09]
+priority = "Medium"
+types = ["ai"]
+title = "Limit what each AI request can cost"
+plan = "Which model is good enough, and what is the most one request may use?"
+audit = "Check for a limit on length, steps and retries, and for repeated text that could be cached."
+checked_by = ["model"]
+refs = ["LLM10:2025"]
+
+[SPD-10]
+priority = "Low"
+types = ["skill"]
+title = "Keep skill descriptions short"
+plan = "Which words will users type to start the skill?"
+audit = "Check that the description starts with its purpose and trigger words, and says when not to use it."
+checked_by = ["script", "model"]

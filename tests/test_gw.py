@@ -8,7 +8,7 @@ from pathlib import Path
 import gw
 import pytest
 from conftest import PLUGIN, SHARED, read_json, run_gw
-from groundwork import tools
+from groundwork import languages, tools
 
 MAX_OUTPUT_LINES = 60
 
@@ -28,6 +28,31 @@ def test_setup_works_from_any_folder(tmp_path: Path) -> None:
     assert f"Groundwork {read_json(PLUGIN / 'plugin.json')['version']}" in result.stdout
     assert "Python: ready" in result.stdout
     assert len(result.stdout.splitlines()) <= MAX_OUTPUT_LINES
+
+
+def test_setup_lists_only_tools_that_suit_the_project(tmp_path: Path) -> None:
+    """A Python project must not be told about JavaScript tools."""
+    (tmp_path / "app.py").touch()
+    output = run_gw("setup", cwd=tmp_path).stdout
+    assert "Languages found: Python" in output
+    assert "gitleaks" in output
+    assert "ruff" in output
+    assert "eslint" not in output
+
+
+def test_setup_wording_is_clear(tmp_path: Path) -> None:
+    """A user asked what "checks not checked" meant, so keep that wording out."""
+    output = run_gw("setup", cwd=tmp_path).stdout.lower()
+    assert "not checked" not in output
+    assert "tsc" not in output, "A project with no code needs no language tools"
+
+
+def test_languages_ignore_other_peoples_code(tmp_path: Path) -> None:
+    """Installed packages do not show what the project itself is written in."""
+    for path in ("node_modules/x/a.js", ".venv/b.py", "src/main.ts"):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).touch()
+    assert languages.find_languages(tmp_path) == {"typescript"}
 
 
 def test_setup_changes_no_files(tmp_path: Path) -> None:
@@ -64,7 +89,7 @@ def test_finds_tools_but_ignores_ones_inside_the_project(
     make_program(installed, "gitleaks")
     monkeypatch.setenv("PATH", os.pathsep.join([".", "", str(project / "bin"), str(installed)]))
     monkeypatch.chdir(project)
-    found, missing = tools.survey(project)
+    found, missing = tools.survey(project, {"python"})
     assert found == ["gitleaks"]
     assert {"semgrep", "ruff"} <= set(missing)
 

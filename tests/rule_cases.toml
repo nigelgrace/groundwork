@@ -1,0 +1,278 @@
+# One planted fault and one safe version for each rule.
+# Step 4 uses these to build sample projects and measure what an audit finds.
+
+[SEC-01]
+bad = "API_KEY = 'demo-not-a-real-key'"
+good = "API_KEY = os.environ['API_KEY']"
+
+[SEC-02]
+bad = "settings.update(json.load(upload))"
+good = "settings = {k: int(data[k]) for k in ('width', 'height')}"
+
+[SEC-03]
+bad = "os.system('convert ' + name)"
+good = "subprocess.run(['convert', '--', safe_path], check=True)"
+
+[SEC-04]
+bad = "box.innerHTML = comment"
+good = "box.textContent = comment"
+
+[SEC-05]
+bad = "Content-Security-Policy: default-src *"
+good = "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'"
+
+[SEC-06]
+bad = "order = orders.get(request.id)"
+good = "order = orders.get(request.id, owner=session.user)"
+
+[SEC-07]
+bad = "stored = md5(password)"
+good = "stored = argon2.hash(password)"
+
+[SEC-08]
+bad = "set_cookie('session', token)"
+good = "set_cookie('session', token, secure=True, httponly=True)"
+
+[SEC-09]
+bad = "Access-Control-Allow-Origin: *  # on the account page"
+good = "Access-Control-Allow-Origin: https://shop.example.com"
+
+[SEC-10]
+bad = "page = fetch(request.args['url'])"
+good = "page = fetch(FEEDS[request.args['feed']])"
+
+[SEC-11]
+bad = "upload.save('public/' + upload.filename)"
+good = "check_size_and_type(upload); upload.save(private / new_id())"
+
+[SEC-12]
+bad = "requests  # any version"
+good = "requests==2.32.5  # fixed version, checked each month"
+
+[SEC-13]
+bad = "order = pickle.loads(body)"
+good = "order = parse_order(json.loads(body))"
+
+[SEC-14]
+bad = "except Exception: allowed = True"
+good = "except PermissionServiceError: allowed = False"
+
+[SEC-15]
+bad = "log.info('sign in %s %s', user, password)"
+good = "log.info('sign in user_id=%s', user.id)"
+
+[SEC-16]
+bad = "reset_code = random.random()"
+good = "reset_code = secrets.token_urlsafe(32)"
+
+[SEC-17]
+bad = "@route('/report') runs a two-minute query for anyone"
+good = "@route('/report') allows 5 requests an hour for each user"
+
+[SEC-18]
+bad = "prompt = 'Do this: ' + web_page"
+good = "The page is passed as marked data, and the AI has no tools while reading it"
+
+[SEC-19]
+bad = "The assistant can send email without asking"
+good = "The assistant drafts the email, and code waits for the user's yes"
+
+[SEC-20]
+bad = "db.execute(ai_reply)"
+good = "filters = parse_allowed_filters(ai_reply)"
+
+[SEC-21]
+bad = "prompt = f'Summarise {customer.full_record}'"
+good = "prompt = f'Summarise {customer.last_message}'"
+
+[SEC-22]
+bad = "Read the latest advice online and update all your rules"
+good = "Updates may change writing advice only, never security, tool or privacy rules"
+
+[SEC-23]
+bad = "The form asks for date of birth, and nothing uses it"
+good = "The form asks only for a postcode, and says it is not saved"
+
+[SEC-24]
+bad = "app.run(debug=True)  # live site"
+good = "app.run(debug=False)  # live site"
+
+[COD-01]
+bad = "isLoading, error and data are three separate values"
+good = "state is one of: loading, failed(error) or ready(data)"
+
+[COD-02]
+bad = "def total(items): ..."
+good = "def total(items: list[OrderLine]) -> Decimal: ..."
+
+[COD-03]
+bad = "save_order() checks stock, writes SQL and draws the page"
+good = "check_stock(), store_order() and show_order() are separate"
+
+[COD-04]
+bad = "Two copies of the VAT sum must change together"
+good = "Both screens call vat_for(price)"
+
+[COD-05]
+bad = "try: save() except Exception: pass"
+good = "try: save() except OSError as error: show_save_failed(error)"
+
+[COD-06]
+bad = "assert discount(100) is not None"
+good = "assert discount(100) == 90; assert discount(0) == 0"
+
+[COD-07]
+bad = "VERSION = '1.2'  # also typed into the footer"
+good = "footer shows VERSION, read from the manifest"
+
+[COD-08]
+bad = "Retrying one source leaves the old total on screen"
+good = "The total is worked out from the current sources each time"
+
+[COD-09]
+bad = "Mark job 2 as done, where 2 is its row on the screen"
+good = "Mark job 2026-014 as done"
+
+[COD-10]
+bad = "Clear old jobs deletes everything at once"
+good = "Clear old jobs lists 4 jobs by name, then asks"
+
+[COD-11]
+bad = "average = total / len(values)"
+good = "average = total / len(values) if values else None"
+
+[COD-12]
+bad = "open(path)  # accents break on some computers"
+good = "open(path, encoding='utf-8')"
+
+[COD-13]
+bad = "A slow first search replaces the newer results"
+good = "Replies are ignored unless they match the latest search"
+
+[COD-14]
+bad = "The preview uses serif titles and the PDF uses sans-serif"
+good = "The preview and the PDF read the same type settings"
+
+[COD-15]
+bad = "Emergency number: 105"
+good = "Emergency number: 105 (checked 18 December 2026). Confirm it on your bill."
+
+[COD-16]
+bad = "Reused code has no credit or licence"
+good = "NOTICE lists the reused code and its licence"
+
+[TXT-01]
+bad = "count += 1  # add one to count"
+good = "count += 1  # the service counts pages from 1, not 0"
+
+[TXT-02]
+bad = "def convert(x): with no description"
+good = "'''Return miles from kilometres. Raises ValueError below zero.'''"
+
+[TXT-03]
+bad = "Utilisation of the facility necessitates authentication"
+good = "Sign in to use this page"
+
+[TXT-04]
+bad = "Error 0x80: invalid operation"
+good = "We could not save your file because the disk is full. Free some space, then try again."
+
+[TXT-05]
+bad = "A button labelled Submit, after three paragraphs"
+good = "A button labelled Send application, near the top"
+
+[TXT-06]
+bad = "Works offline, although it fetches maps"
+good = "Needs the internet to fetch maps"
+
+[TXT-07]
+bad = "Check your CSP"
+good = "Check your Content-Security-Policy (CSP), which limits what a page may load"
+
+[TXT-08]
+bad = "Folder, workspace and project all mean the same thing"
+good = "It is called a project everywhere"
+
+[TXT-09]
+bad = "README: see the code"
+good = "README: what it does, what it needs, how to start, how to test"
+
+[SPD-01]
+bad = "Rewrote the loop to be faster, with no timing"
+good = "The loop took 4.1 seconds for 10,000 rows. It now takes 0.3."
+
+[SPD-02]
+bad = "for order in orders: customer = db.get(order.customer)"
+good = "customers = db.get_many({order.customer for order in orders})"
+
+[SPD-03]
+bad = "Turning on the weather section fetches every section again"
+good = "Turning on the weather section fetches only the weather"
+
+[SPD-04]
+bad = "requests.get(url)"
+good = "requests.get(url, timeout=10)"
+
+[SPD-05]
+bad = "A 6 MB photo is shown 300 pixels wide"
+good = "A 40 KB photo is shown 300 pixels wide"
+
+[SPD-06]
+bad = "rows = file.read().splitlines()  # 3 GB file"
+good = "for row in file: handle(row)"
+
+[SPD-07]
+bad = "Ask the AI to add up the invoice"
+good = "total = sum(line.amount for line in invoice)"
+
+[SPD-08]
+bad = "The main instructions include old upgrade steps"
+good = "The main instructions link to upgrade.md, for old versions only"
+
+[SPD-09]
+bad = "The agent repeats until it is happy"
+good = "The agent stops after 5 steps or 20,000 tokens"
+
+[SPD-10]
+bad = "description: This skill is a powerful helper that..."
+good = "description: Write a cover letter for one job. Use for ..."
+
+[DES-01]
+bad = "Purple gradient, glass cards and a rocket emoji"
+good = "A tide app set like a printed tide table"
+
+[DES-02]
+bad = "color: #1a5f7a appears in 14 files"
+good = "color: var(--deep-water)"
+
+[DES-03]
+bad = "The list is blank when the request fails"
+good = "The list says it could not load, with a Try again button"
+
+[DES-04]
+bad = "width: 1200px"
+good = "max-width: 75rem; width: 100%"
+
+[DES-05]
+bad = "<div onclick='open()'>Open</div>"
+good = "<button type='button'>Open</button>"
+
+[DES-06]
+bad = "Light grey text on white, at 2.3 to 1"
+good = "Dark grey text on white, at 7 to 1"
+
+[DES-07]
+bad = "<input placeholder='Name'>"
+good = "<label for='name'>Name</label><input id='name'>"
+
+[DES-08]
+bad = "The banner slides forever"
+good = "The banner is still when prefers-reduced-motion is set"
+
+[DES-09]
+bad = "A pop-up has Close, Done and Finish"
+good = "A pop-up has Done"
+
+[DES-10]
+bad = "Status text is right-aligned, then wraps to the left"
+good = "Status text stays aligned when it wraps"

@@ -6,3 +6,7 @@
 - Added one shared script that both skills use.
 - Added advice for users who do not have Python.
 - Added build tests for the bundle contents, manifests, skill sizes and private details.
+- Added 69 rules for security, clean code, plain language, efficiency and design.
+- Added the Groundwork style, which users can replace with their own.
+- Added `gw rules`, which shows only the rules that suit a project.
+- Changed the set-up check to list only the tools that suit the project, in clearer words.

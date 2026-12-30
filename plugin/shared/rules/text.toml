@@ -1,0 +1,73 @@
+# Plain language. These rules follow the principles of ISO 24495-1:2023. Passing them does not certify a text.
+
+[TXT-01]
+priority = "Medium"
+types = ["all"]
+title = "Make comments explain why"
+plan = "Which choices will puzzle the next reader?"
+audit = "Look for comments that repeat the code, are out of date, or leave out reasons, limits or units."
+checked_by = ["model"]
+
+[TXT-02]
+priority = "Medium"
+types = ["all"]
+title = "Describe every public part"
+plan = "Who will use each part, and what must they know?"
+audit = "Check that each public function and file says what it does, what it returns and how it fails."
+checked_by = ["ruff", "eslint", "model"]
+
+[TXT-03]
+priority = "Medium"
+types = ["all"]
+title = "Use words the reader knows"
+plan = "Who are the readers, and which words do they use?"
+audit = "Look for long sentences, jargon, and actions with nobody doing them."
+checked_by = ["script", "model"]
+
+[TXT-04]
+priority = "Medium"
+types = ["all"]
+title = "Make errors helpful"
+plan = "For each failure, what can the user do next?"
+audit = "Each message must say what happened and what to do. It must not blame the user or show code."
+checked_by = ["script", "model"]
+
+[TXT-05]
+priority = "Medium"
+types = ["all"]
+title = "Put what the reader needs first"
+plan = "What does the reader want to find or do on each screen or page?"
+audit = "Check that the main point comes first, and that headings, labels and buttons say what they lead to."
+checked_by = ["model"]
+
+[TXT-06]
+priority = "Medium"
+types = ["all"]
+title = "Say only what is true"
+plan = "Which claims, units and options could change?"
+audit = "Compare the text with what the app does. Look for old limits, wrong units, and claims such as working offline."
+checked_by = ["model"]
+
+[TXT-07]
+priority = "Low"
+types = ["all"]
+title = "Explain short forms"
+plan = "Which short forms will readers not know?"
+audit = "Look for abbreviations that are not explained when first used."
+checked_by = ["script", "model"]
+
+[TXT-08]
+priority = "Medium"
+types = ["all"]
+title = "Use one name for each thing"
+plan = "What is the agreed name for each main thing?"
+audit = "Look for the same thing with two names in the code, the screens or the guides."
+checked_by = ["model"]
+
+[TXT-09]
+priority = "Medium"
+types = ["all"]
+title = "Give new users a clear guide"
+plan = "What must someone know to install, use and test this?"
+audit = "Follow the README exactly. It must say what the app does, what it needs, how to start and how to test."
+checked_by = ["model"]

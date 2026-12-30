@@ -1,0 +1,52 @@
+# The Groundwork style: preferences for looks and wording.
+#
+# To use your own, copy this file and change it. Save it as either:
+# - groundwork-style.toml in a project folder, for that project only
+# - .groundwork/style.toml in your user folder, for all your projects
+#
+# Your file replaces this one. It cannot change any security or quality rule.
+# Allowed types: all, web, server, desktop, cli, export, accounts, ai, skill.
+
+[STY-01]
+types = ["all"]
+text = "Write in British English. Write dates like this: 18 December 2026."
+
+[STY-02]
+types = ["web", "desktop", "export"]
+text = "Align text to the left. Do not add decorative bars beside notices or above headings."
+
+[STY-03]
+types = ["web", "desktop", "export"]
+text = "Show importance with space, weight and colour before adding boxes or lines."
+
+[STY-04]
+types = ["web", "desktop", "export"]
+text = "Use clean sans-serif titles unless the subject gives a reason not to."
+
+[STY-05]
+types = ["web", "desktop"]
+text = "Give a pop-up one Done button. Escape and a click outside also close it. Do not add a second Close button."
+
+[STY-06]
+types = ["web", "desktop"]
+text = "Give sliders and custom orders a Reset button that names the default, such as Reset (18%). Disable it at the default."
+
+[STY-07]
+types = ["web", "desktop"]
+text = "Put short hints beside the thing they explain, such as (drag to reorder)."
+
+[STY-08]
+types = ["web", "desktop", "accounts"]
+text = "Explain privacy in a short, plain note that users can open at any time."
+
+[STY-09]
+types = ["cli", "ai", "skill"]
+text = "Number the choices, and accept short replies such as 1, 3 or all except 4."
+
+[STY-10]
+types = ["export"]
+text = "Offer A4 as the default page size, and a black and white version that saves ink."
+
+[STY-11]
+types = ["web", "desktop", "export"]
+text = "Where users can choose units, show the chosen unit in every label and summary."

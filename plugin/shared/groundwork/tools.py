@@ -4,17 +4,25 @@ This module only looks for tools. It never runs or installs them.
 """
 
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
-# Each tool and what it checks, in the order shown to the user.
+
+@dataclass(frozen=True)
+class Tool:
+    """A checking tool, what it finds, and the languages it suits. None means any project."""
+
+    finds: str
+    languages: frozenset[str] | None = None
+
+
 TOOLS = {
-    "git": "tracks changes",
-    "ruff": "Python style and common mistakes",
-    "mypy": "Python types",
-    "eslint": "JavaScript and TypeScript mistakes",
-    "tsc": "TypeScript types",
-    "semgrep": "security mistakes",
-    "gitleaks": "exposed passwords and keys",
+    "gitleaks": Tool("exposed passwords and keys"),
+    "semgrep": Tool("security mistakes"),
+    "ruff": Tool("common Python mistakes", frozenset({"python"})),
+    "mypy": Tool("Python type mistakes", frozenset({"python"})),
+    "eslint": Tool("common JavaScript mistakes", frozenset({"javascript", "typescript"})),
+    "tsc": Tool("TypeScript type mistakes", frozenset({"typescript"})),
 }
 
 
@@ -43,8 +51,9 @@ def find_tool(name: str, folders: list[Path]) -> Path | None:
     return None
 
 
-def survey(project: Path) -> tuple[list[str], list[str]]:
-    """Return the names of the tools found, then those missing."""
+def survey(project: Path, languages: set[str]) -> tuple[list[str], list[str]]:
+    """Return the tools found, then those missing, for the project's languages."""
     folders = trusted_folders(project)
-    found = [name for name in TOOLS if find_tool(name, folders)]
-    return found, [name for name in TOOLS if name not in found]
+    useful = [n for n, t in TOOLS.items() if t.languages is None or t.languages & languages]
+    found = [name for name in useful if find_tool(name, folders)]
+    return found, [name for name in useful if name not in found]

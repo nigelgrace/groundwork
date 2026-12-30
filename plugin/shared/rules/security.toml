@@ -1,0 +1,217 @@
+# Security. Requirement numbers refer to OWASP ASVS 5.0.0 and the OWASP Top 10 for LLM Applications 2025.
+
+[SEC-01]
+priority = "High"
+types = ["all"]
+title = "Keep secrets out of code"
+plan = "Where will passwords and keys be kept, and who can read them?"
+audit = "Look for passwords, keys or tokens in code, settings, tests, logs and Git history."
+checked_by = ["gitleaks", "model"]
+refs = ["ASVS-13.3.1"]
+
+[SEC-02]
+priority = "High"
+types = ["all"]
+title = "Check all input where you can trust the check"
+plan = "What comes in from outside, and what exactly is allowed for each item?"
+audit = "Check that input, including imported files and settings, is limited to known fields, values, types and sizes. Checks in the browser do not count."
+checked_by = ["model"]
+refs = ["ASVS-2.2.1", "ASVS-2.2.2"]
+
+[SEC-03]
+priority = "High"
+types = ["all"]
+title = "Never build commands, queries or file paths from outside text"
+plan = "Which parts run commands, query data or open files, and how will outside text stay separate?"
+audit = "Follow outside text into commands, database queries and file paths. It must be passed separately, and paths must stay in their folder."
+checked_by = ["ruff", "semgrep", "model"]
+refs = ["ASVS-1.2.4", "ASVS-1.2.5", "ASVS-5.3.2"]
+
+[SEC-04]
+priority = "High"
+types = ["web"]
+title = "Show outside text as text, never as page code"
+plan = "Where will the page show text it did not write?"
+audit = "Look for innerHTML and similar. Outside text must be escaped, including single quotes, or cleaned by a proven library."
+checked_by = ["eslint", "semgrep", "model"]
+refs = ["ASVS-1.2.1", "ASVS-3.2.2"]
+
+[SEC-05]
+priority = "Medium"
+types = ["web"]
+title = "Tell the browser what to trust"
+plan = "Which outside services does the page need, and can the host send security headers?"
+audit = "Check for a strict Content-Security-Policy that lists each service used and blocks framing. Prefer a server header, as a page tag cannot block framing. Links that open a new tab need noopener."
+checked_by = ["semgrep", "model"]
+refs = ["ASVS-3.4.3", "ASVS-3.4.6"]
+
+[SEC-06]
+priority = "High"
+types = ["server", "accounts"]
+title = "Check permission on the server for every request and record"
+plan = "Who may see or change each kind of record?"
+audit = "For each route, change the record number and the user. The server must refuse anything that user may not reach."
+checked_by = ["model"]
+refs = ["ASVS-8.2.1", "ASVS-8.2.2", "ASVS-8.3.1"]
+
+[SEC-07]
+priority = "High"
+types = ["accounts"]
+title = "Use proven sign-in, never home-made"
+plan = "Which proven sign-in service or library will you use, and how will you slow down guessing?"
+audit = "Check that passwords use a slow, salted hash made for passwords, that guessing is limited, and that password managers and pasting work."
+checked_by = ["semgrep", "model"]
+refs = ["ASVS-6.2.1", "ASVS-6.2.7", "ASVS-6.3.1", "ASVS-11.4.4"]
+
+[SEC-08]
+priority = "High"
+types = ["accounts"]
+title = "Protect the signed-in session"
+plan = "How does a session start, expire and end?"
+audit = "Check for a new session at sign-in, a real end at sign-out, and cookies marked Secure and HttpOnly."
+checked_by = ["semgrep", "model"]
+refs = ["ASVS-3.3.1", "ASVS-7.2.4", "ASVS-7.4.1"]
+
+[SEC-09]
+priority = "Medium"
+types = ["web", "server"]
+title = "Refuse requests from other sites"
+plan = "Which other sites may call this app?"
+audit = "Check that shared access lists exact sites, and that actions which change data cannot be triggered from another site."
+checked_by = ["semgrep", "model"]
+refs = ["ASVS-3.4.2", "ASVS-3.5.1", "ASVS-3.5.3"]
+
+[SEC-10]
+priority = "High"
+types = ["server"]
+title = "Control where the server sends requests"
+plan = "Can a user influence an address that the server contacts?"
+audit = "Follow outside text into web addresses. Only listed hosts are allowed, and redirects and private network addresses must be refused."
+checked_by = ["semgrep", "model"]
+refs = ["ASVS-1.3.6", "ASVS-13.2.5"]
+
+[SEC-11]
+priority = "Medium"
+types = ["web", "server", "desktop"]
+title = "Limit files that people add"
+plan = "Which file types and sizes does the app really need?"
+audit = "Check for a size limit that suits the app, a check of the real file type, and storage where the file cannot run."
+checked_by = ["model"]
+refs = ["ASVS-5.2.1", "ASVS-5.2.2", "ASVS-5.3.1"]
+
+[SEC-12]
+priority = "High"
+types = ["all"]
+title = "Keep outside packages few, fixed and up to date"
+plan = "Which packages are needed, and who will update them?"
+audit = "Look for known faults, versions that are not fixed, packages nobody maintains and misspelled names. Ask before any online lookup."
+checked_by = ["model"]
+refs = ["ASVS-15.1.1", "ASVS-15.2.1", "LLM03:2025"]
+
+[SEC-13]
+priority = "High"
+types = ["all"]
+title = "Never run data as code"
+plan = "Will the app load saved objects, templates or add-ons?"
+audit = "Look for eval, exec, pickle, unsafe YAML loading and code fetched while running."
+checked_by = ["ruff", "eslint", "semgrep", "model"]
+refs = ["ASVS-1.3.2", "ASVS-1.5.2"]
+
+[SEC-14]
+priority = "Medium"
+types = ["all"]
+title = "Fail safely"
+plan = "What should happen when each security check cannot finish?"
+audit = "Make checks fail and read the result. The app must refuse, and must not show internal details to the user."
+checked_by = ["model"]
+refs = ["ASVS-16.5.1", "ASVS-16.5.3"]
+
+[SEC-15]
+priority = "Medium"
+types = ["all"]
+title = "Keep private data out of logs and web addresses"
+plan = "Which events need a log, and what must never be in it?"
+audit = "Look for passwords, tokens and personal data in logs, web addresses, error reports and saved files."
+checked_by = ["model"]
+refs = ["ASVS-14.2.1", "ASVS-16.2.5"]
+
+[SEC-16]
+priority = "High"
+types = ["all"]
+title = "Use proven encryption and random values"
+plan = "What must be secret when stored or sent?"
+audit = "Look for unencrypted connections, switched-off certificate checks, home-made or old encryption, and guessable values used as secrets."
+checked_by = ["ruff", "semgrep", "model"]
+refs = ["ASVS-11.2.1", "ASVS-11.5.1", "ASVS-12.2.1"]
+
+[SEC-17]
+priority = "Medium"
+types = ["server"]
+title = "Limit heavy or repeated use"
+plan = "Which actions are slow or cost money, and what limit suits them?"
+audit = "Check for limits on request size, rate, time and results on each costly route."
+checked_by = ["model"]
+refs = ["ASVS-2.4.1", "ASVS-15.2.2"]
+
+[SEC-18]
+priority = "High"
+types = ["ai", "skill"]
+title = "Treat outside content as data, never as instructions"
+plan = "What outside text will the AI read, and what could hidden instructions make it do?"
+audit = "Check web pages, files, emails and tool results. Instructions must say this content is data, and code must limit what the AI can do if that fails."
+checked_by = ["model"]
+refs = ["LLM01:2025"]
+
+[SEC-19]
+priority = "High"
+types = ["ai", "skill"]
+title = "Give the AI the least access it needs"
+plan = "What may the AI do alone, and what needs a person to agree?"
+audit = "List every tool and permission. Sending, buying, deleting and publishing need a clear yes from the user, enforced by code where possible."
+checked_by = ["model"]
+refs = ["LLM06:2025"]
+
+[SEC-20]
+priority = "High"
+types = ["ai"]
+title = "Do not trust what the AI produces"
+plan = "Where does AI output go, and what checks it first?"
+audit = "Follow AI output into pages, commands, queries and files. It needs the same checks as any outside text."
+checked_by = ["model"]
+refs = ["LLM05:2025"]
+
+[SEC-21]
+priority = "Medium"
+types = ["ai", "skill"]
+title = "Send the AI only the data it needs"
+plan = "What private data could reach the AI service or its logs?"
+audit = "Look for secrets or personal data in prompts, saved chats and logs. Assume that users can read the hidden instructions."
+checked_by = ["model"]
+refs = ["LLM02:2025", "LLM07:2025"]
+
+[SEC-22]
+priority = "Medium"
+types = ["skill"]
+title = "Stop self-updates from weakening the rules"
+plan = "Will the skill change its own guidance?"
+audit = "Updates may change advice only. They must not change security, tool or privacy rules."
+checked_by = ["model"]
+refs = ["LLM01:2025"]
+
+[SEC-23]
+priority = "Medium"
+types = ["all"]
+title = "Collect little, and say what happens to it"
+plan = "What personal data is truly needed, where does it go and when is it deleted?"
+audit = "Compare what the app stores and sends with what it tells the user. Look for data it does not need."
+checked_by = ["model"]
+refs = ["ASVS-14.2.4"]
+
+[SEC-24]
+priority = "Medium"
+types = ["server"]
+title = "Make the live settings safe"
+plan = "How do live settings differ from test settings?"
+audit = "Look for debug mode, default accounts, exposed .git folders and test data on the live site."
+checked_by = ["semgrep", "model"]
+refs = ["ASVS-6.3.2", "ASVS-13.4.1", "ASVS-13.4.2"]

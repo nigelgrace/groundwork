@@ -1,0 +1,129 @@
+# Clean code.
+
+[COD-01]
+priority = "High"
+types = ["all"]
+title = "Make every state clear, and bad states impossible"
+plan = "What states can each part be in, what moves it between them, and what must never happen?"
+audit = "Look for groups of flags, status text and linked empty values. Model them, then find out which bad states the code can reach."
+checked_by = ["script", "model"]
+
+[COD-02]
+priority = "Medium"
+types = ["all"]
+title = "Give data a clear type"
+plan = "What shape is each kind of data?"
+audit = "Look for missing or loose types where data enters the app and between its parts."
+checked_by = ["mypy", "tsc", "model"]
+
+[COD-03]
+priority = "Medium"
+types = ["all"]
+title = "Give each part one job"
+plan = "What does each part do, and what does it depend on?"
+audit = "Look for long functions, mixed jobs, and rules tangled with screen or file code."
+checked_by = ["ruff", "eslint", "model"]
+
+[COD-04]
+priority = "Medium"
+types = ["all"]
+title = "Remove repeated and unused code"
+plan = "What can be shared or left out?"
+audit = "Look for unused code and files, and for copies that must change together. Leave copies that only look alike."
+checked_by = ["ruff", "eslint", "model"]
+
+[COD-05]
+priority = "High"
+types = ["all"]
+title = "Handle every failure on purpose"
+plan = "What can fail, and what should the user see each time?"
+audit = "Look for errors that are hidden, ignored or reported as success."
+checked_by = ["ruff", "eslint", "model"]
+
+[COD-06]
+priority = "Medium"
+types = ["all"]
+title = "Test what matters"
+plan = "Which behaviour must never break, and how will a test prove it?"
+audit = "Look for untested rules, limits and failures, and for tests that would pass if the code were wrong."
+checked_by = ["model"]
+
+[COD-07]
+priority = "Medium"
+types = ["all"]
+title = "Keep each fact in one place"
+plan = "Where does each setting, version and limit live?"
+audit = "Look for version numbers, limits and addresses written in more than one place."
+checked_by = ["model"]
+
+[COD-08]
+priority = "Medium"
+types = ["all"]
+title = "Keep calculated values up to date"
+plan = "Which values are worked out from others?"
+audit = "Change or retry one source, then check that totals, lists and summaries follow."
+checked_by = ["model"]
+
+[COD-09]
+priority = "Medium"
+types = ["all"]
+title = "Give items a lasting ID"
+plan = "How is each item identified after sorting, editing or deleting?"
+audit = "Look for items found by position or by text that can change."
+checked_by = ["model"]
+
+[COD-10]
+priority = "High"
+types = ["all"]
+title = "Never lose or replace the user's data without asking"
+plan = "Which actions delete, replace or change many items?"
+audit = "Check that the app names the items first, keeps saved settings when their format changes, and offers a way back."
+checked_by = ["model"]
+
+[COD-11]
+priority = "Medium"
+types = ["all"]
+title = "Handle odd values"
+plan = "What do empty, zero, huge, missing and placeholder values mean here?"
+audit = "Look for division by zero, placeholder numbers treated as real, and filters that match too much."
+checked_by = ["model"]
+
+[COD-12]
+priority = "Medium"
+types = ["all"]
+title = "Keep text intact"
+plan = "Where does text change format?"
+audit = "Test accents, quotes, emoji and stray backslashes through every import and export."
+checked_by = ["model"]
+
+[COD-13]
+priority = "Medium"
+types = ["all"]
+title = "Expect things to finish out of order"
+plan = "What happens if the user acts twice, or replies arrive late?"
+audit = "Look for late replies that replace newer ones, and double clicks that act twice."
+checked_by = ["script", "model"]
+
+[COD-14]
+priority = "Medium"
+types = ["export"]
+title = "Make the preview match the export"
+plan = "Will the preview and the export share the same layout and wording?"
+audit = "Compare fonts, spacing, wording, page breaks and version stamps in both."
+checked_by = ["model"]
+
+[COD-15]
+priority = "Medium"
+types = ["all"]
+title = "Show where fetched facts came from"
+plan = "Which facts come from outside, and what if they are wrong or old?"
+audit = "Check that important fetched values show their source and date, and ask the user to confirm them."
+checked_by = ["model"]
+
+[COD-16]
+priority = "Low"
+types = ["all"]
+title = "Keep the project tidy to share"
+plan = "What licence applies, and what must not be published?"
+audit = "Check for a licence, credits for reused work, ignored build files, and version numbers that match the change log."
+checked_by = ["model"]
