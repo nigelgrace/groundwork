@@ -29,6 +29,6 @@ ignore = [
 
 [tool.mypy]
 strict = true
-files = ["plugin/shared", "tests"]
+files = ["plugin/shared", "scripts", "tests"]
 mypy_path = ["plugin/shared"]
 exclude = ["tests/samples"]

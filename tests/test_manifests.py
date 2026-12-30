@@ -1,5 +1,7 @@
 """Checks the files that tell each AI tool how to load the plugin."""
 
+import re
+
 from conftest import PLUGIN, ROOT, read_json
 
 # The only fields the open Agent Plugins 1.0.0 format allows.
@@ -37,3 +39,9 @@ def test_marketplace_points_to_the_bundle() -> None:
     assert [e["name"] for e in entries] == [read_json(PLUGIN / "plugin.json")["name"]]
     assert (ROOT / entries[0]["source"]).resolve() == PLUGIN
     assert "version" not in entries[0], "Keep the version in the manifests only"
+
+
+def test_change_log_starts_with_this_version() -> None:
+    """Users must be able to see what is in the version they have."""
+    versions = re.findall(r"(?m)^## (\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+    assert versions[0] == read_json(PLUGIN / "plugin.json")["version"]

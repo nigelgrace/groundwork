@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -33,6 +34,10 @@ from groundwork.rules import TOPICS, load_rules, topic_names
 from groundwork.tools import TOOLS
 
 PLACES_SHOWN = 12
+UNREAD_SHOWN = 10
+LONGEST_LINE = 600
+# A list of files that may change must be complete, or the wrong one could be edited.
+LONGEST_LIST = 20_000
 RULES_SHOWN = 30
 NEEDS_WORK = 1
 WRONG_USE = 2
@@ -57,14 +62,18 @@ def show_leads(leads: list[Lead]) -> None:
             is_cut = is_cut or bool(more) or len(notes) > 3
             shown.append(f"{note} ({', '.join(places[:PLACES_SHOWN])}{more})")
         hidden = f"; and {len(notes) - 3} other kinds" if len(notes) > 3 else ""
-        print(show_long(f"- {rule} {priority.get(rule, 'High')}: {'; '.join(shown)}{hidden}"))
+        print(
+            show(f"- {rule} {priority.get(rule, 'High')}: {'; '.join(shown)}{hidden}", LONGEST_LINE)
+        )
     if is_cut:
         print("The full list is in scan.json in the audit folder.")
 
 
-def show_long(text: str, limit: int = 600) -> str:
-    """Return text that is safe to print, allowing longer lines than usual."""
-    return "".join(c if c.isprintable() else "?" for c in text)[:limit]
+def show_words(text: str) -> str:
+    """Return a reviewer's words, with page tags marked as code. Chat windows hide bare tags."""
+    parts = re.split(r"(`[^`]*`)", show(text, LONGEST_TEXT))
+    parts[::2] = [re.sub(r"</?[A-Za-z][^<>]*>", r"`\g<0>`", part) for part in parts[::2]]
+    return "".join(parts)
 
 
 def in_topics(lead: Lead, topics: list[str]) -> bool:
@@ -102,10 +111,10 @@ def show_scan(scan: Scan, topics: list[str]) -> None:
 
 def show_finding(number: int, finding: Finding) -> None:
     """Print one finding."""
-    print(f"\n**{number}. {show(finding.title)}** ({finding.priority}, {finding.rule.id})")
+    print(f"\n**{number}. {show_words(finding.title)}** ({finding.priority}, {finding.rule.id})")
     print(f"- Where: {', '.join(show(p) for p in finding.places)} ({EVIDENCE[finding.evidence]})")
-    print(f"- Why: {show_long(finding.why, LONGEST_TEXT)}")
-    print(f"- Fix: {show_long(finding.fix, LONGEST_TEXT)}")
+    print(f"- Why: {show_words(finding.why)}")
+    print(f"- Fix: {show_words(finding.fix)}")
 
 
 def show_report(folder: Path, project: Path, wanted: list[str]) -> int:
@@ -155,12 +164,15 @@ def show_gaps(scan: dict[str, Any], review: Review) -> None:
     print("\n### Not checked")
     for topic in TOPICS:
         if topic not in review.topics:
-            print(show(f"- {topic}: {review.skipped.get(topic, 'not part of this review')}"))
+            reason = review.skipped.get(topic, "not part of this review")
+            print(f"- {topic}: {show_words(reason)}")
     for name in scan["missing"]:
         if name in TOOLS:
             print(f"- {name} is not installed, so it did not look for {TOOLS[name].finds}")
-    for name, reason in scan["unread"][:10]:
+    for name, reason in scan["unread"][:UNREAD_SHOWN]:
         print(show(f"- {name}: {reason}"))
+    if len(scan["unread"]) > UNREAD_SHOWN:
+        print(f"- {len(scan['unread']) - UNREAD_SHOWN} more files that could not be read")
     print("- Security. Use a separate security review before you publish")
 
 
@@ -185,8 +197,9 @@ def select(folder: Path, project: Path, reply: str) -> int:
         print(show(f"{number}. {report[number - 1]['title']}"))
     if files:
         print(
-            show_long(
-                f"Only these files may change, but you can add new test files: {', '.join(files)}"
+            show(
+                f"Only these files may change, but you can add new test files: {', '.join(files)}",
+                LONGEST_LIST,
             )
         )
     return 0
@@ -202,9 +215,9 @@ def guard(folder: Path, project: Path) -> int:
         allowed = set()
         print("Nothing is selected yet, so no file should have changed.")
     changes = compare(scan["files"], fingerprint(project), allowed)
-    print(show_long(f"Changed as planned: {', '.join(changes.expected) or 'none'}"))
+    print(show(f"Changed as planned: {', '.join(changes.expected) or 'none'}", LONGEST_LIST))
     if changes.tests:
-        print(show_long(f"New test files: {', '.join(changes.tests)}"))
+        print(show(f"New test files: {', '.join(changes.tests)}", LONGEST_LIST))
     if changes.unexpected:
         print("NOT PLANNED. Undo these, or ask the user:")
         for name in changes.unexpected[:20]:
@@ -242,5 +255,5 @@ def run_audit(options: argparse.Namespace) -> int:
             return select(options.folder, project, options.reply)
         return guard(options.folder, project)
     except AuditError as error:
-        print(f"Could not finish. {show_long(str(error), 3000)}.", file=sys.stderr)
+        print(f"Could not finish. {show(str(error), 3000)}.", file=sys.stderr)
         return WRONG_USE

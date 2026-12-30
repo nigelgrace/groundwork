@@ -1,10 +1,11 @@
 {
   "name": "groundwork",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Plan new coding projects and audit existing ones, with one set of rules for clean code, plain language, speed and design.",
   "author": {
     "name": "Nige Grace"
   },
+  "repository": "https://github.com/nigelgrace/groundwork",
   "license": "MIT",
   "keywords": [
     "planning",

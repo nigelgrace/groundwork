@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from groundwork.audit.findings import LONGEST_TEXT
 from groundwork.audit.scan import find_leads
 from groundwork.files import show
 from groundwork.plan.document import Plan, PlanError, check_plan, plan_path, read_plan
@@ -35,8 +36,8 @@ def show_progress(plan: Plan, record: Record) -> None:
     if left:
         number = plan.steps.index(left[0]) + 1
         print(f"Next, step {number}: {show(left[0].name)}")
-        print(f"- What we build: {show(left[0].builds)}")
-        print(f"- Done when: {show(left[0].done_when)}")
+        print(f"- What we build: {show(left[0].builds, LONGEST_TEXT)}")
+        print(f"- Done when: {show(left[0].done_when, LONGEST_TEXT)}")
     else:
         print("Every step is finished.")
 

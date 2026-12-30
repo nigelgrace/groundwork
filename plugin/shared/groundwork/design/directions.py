@@ -197,8 +197,9 @@ def make_page(sample: dict[str, Any], directions: list[Direction]) -> str:
     for number, direction in enumerate(directions, start=1):
         apps = "".join(show_app(direction, theme, sample, number) for theme in direction.themes)
         styles += f"\n.look-{number} {{ {direction.styles} }}"
+        title = direction.name.replace("_", " ").capitalize()
         parts.append(
-            f'<div class="pick"><h2>{number}. {escape(direction.name.capitalize())}</h2>'
+            f'<div class="pick"><h2>{number}. {escape(title)}</h2>'
             f"<p>{escape(direction.about)}</p>"
             f"<p>From the subject: {escape(direction.detail)}</p></div>"
             f"<div class=two>{apps}</div>"

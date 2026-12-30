@@ -41,6 +41,7 @@ def read_text(path: Path) -> str | None:
         return None
 
 
-def show(text: str) -> str:
+def show(text: str, limit: int = 200) -> str:
     """Return text that is safe to print on one line, as project files can hold anything."""
-    return "".join(c if c.isprintable() else "?" for c in text)[:200]
+    safe = "".join(c if c.isprintable() else "?" for c in text)
+    return safe if len(safe) <= limit else safe[: limit - 1] + "…"

@@ -18,6 +18,7 @@ from groundwork.audit.project_checks import check_project
 from groundwork.audit.python_checks import find_python_faults
 from groundwork.audit.scan import AuditError
 from groundwork.audit.script_checks import find_script_faults
+from groundwork.files import show
 from groundwork.rules import TOPICS as ALL_TOPICS
 from groundwork.rules import load_rules
 from score_audit import is_found
@@ -294,6 +295,40 @@ def test_every_topic_and_high_rule_needs_an_answer(project: Path) -> None:
     assert "- COD-10" in result.stdout
     assert "COD-02. Look for each one" in result.stdout
     assert "- COD-05" not in result.stdout
+
+
+def test_long_reasons_are_shown_in_full(project: Path) -> None:
+    """A reason that stops halfway leaves the user guessing what was not checked."""
+    folder, _ = scan(project)
+    write_review(folder, [finding()])
+    review = json.loads((folder / "quality.json").read_text(encoding="utf-8"))
+    review["skipped"]["design"] = "There is no screen. " * 20 + "The end"
+    (folder / "quality.json").write_text(json.dumps(review), encoding="utf-8")
+    saved = json.loads((folder / "scan.json").read_text(encoding="utf-8"))
+    saved["unread"] = [[f"file{n}.py", "it is damaged"] for n in range(13)]
+    (folder / "scan.json").write_text(json.dumps(saved), encoding="utf-8")
+    result = run_gw("report", str(folder), cwd=project)
+    assert result.returncode == 0, result.stdout
+    assert "The end\n" in result.stdout
+    assert "- 3 more files that could not be read" in result.stdout
+
+
+def test_tags_in_the_report_can_be_seen(project: Path) -> None:
+    """A chat window hides a bare tag, so "Add a <label>" once became "Add a"."""
+    folder, _ = scan(project)
+    fix = 'Add a <label for="words"> here, not `<b>`. Keep a < b and c > d.'
+    write_review(folder, [finding(fix=fix)])
+    result = run_gw("report", str(folder), cwd=project)
+    assert (
+        '- Fix: Add a `<label for="words">` here, not `<b>`. Keep a < b and c > d.' in result.stdout
+    )
+
+
+def test_cut_text_says_so() -> None:
+    """The mark tells the reader that something is missing."""
+    assert show("a" * 200) == "a" * 200
+    assert show("a" * 201) == "a" * 199 + "…"
+    assert show("a\x1b[2Jb") == "a?[2Jb"
 
 
 def test_stages_are_combined_into_one_report(project: Path) -> None:
