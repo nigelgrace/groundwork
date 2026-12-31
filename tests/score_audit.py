@@ -35,7 +35,7 @@ def is_found(fault: dict[str, Any], findings: list[dict[str, Any]]) -> bool:
 
 
 def main() -> int:
-    """Print the score. Return 0 if it meets the targets in the plan."""
+    """Print the score. Return 0 if it meets the targets."""
     faults = tomllib.loads((ANSWERS / f"{sys.argv[1]}.toml").read_text(encoding="utf-8"))
     stages = [Path(sys.argv[2]) / name for name in ("quality.json", "ux.json")]
     findings = [

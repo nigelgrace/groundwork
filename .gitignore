@@ -5,6 +5,11 @@ __pycache__/
 .ruff_cache/
 .venv/
 
+# Planning files for this project, which stay on this computer
+/planning/
+/PLAN.md
+/.groundwork/
+
 # Built bundles
 dist/
 *.zip
