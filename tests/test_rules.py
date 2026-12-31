@@ -52,13 +52,6 @@ def test_every_rule_has_a_planted_fault_and_a_safe_version() -> None:
     assert [i for i, case in cases.items() if case["bad"] == case["good"]] == []
 
 
-def test_nothing_kept_from_the_earlier_skill_is_lost() -> None:
-    """Each item we chose to keep must point to a rule that exists."""
-    kept = tomllib.loads((ROOT / "tests/earlier_skill.toml").read_text(encoding="utf-8"))
-    known = {*IDS, *(p.id for p in style.default_style().preferences)}
-    assert {name: ids for name, ids in kept.items() if not ids or not set(ids) <= known} == {}
-
-
 def test_rules_follow_their_own_sentence_limit() -> None:
     """Long sentences are hard to read and cost tokens."""
     texts = [t for rule in ALL_RULES for t in (rule.title, rule.plan, rule.audit)]

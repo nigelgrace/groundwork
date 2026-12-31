@@ -5,16 +5,14 @@ __pycache__/
 .ruff_cache/
 .venv/
 
-# Planning files for this project, which stay on this computer
-/planning/
-/PLAN.md
-/.groundwork/
-
 # Built bundles
 dist/
 *.zip
 
-# Local settings
+# Local files and settings
+/planning/
+/PLAN.md
+/.groundwork/
 .claude/settings.local.json
 CLAUDE.local.md
 
